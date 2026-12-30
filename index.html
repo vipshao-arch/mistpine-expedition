@@ -2,10 +2,10 @@
 <html lang="zh-Hans"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>联盟探险日志 · 网页试玩</title>
-<meta name="description" content="踏入不断变化的林地，在遗迹中寻找战利品，挑战终点守卫，或及时撤离。浏览器直接试玩，进度保存在本机。">
+<title>联盟探险日志 · 本地与联机试玩</title>
+<meta name="description" content="踏入不断变化的林地，在遗迹中寻找战利品，挑战终点守卫，或及时撤离。本地探险或加入同一局域网的好友营地。">
 <meta name="theme-color" content="#071823"><meta name="color-scheme" content="dark">
-<meta property="og:title" content="联盟探险日志 · 网页试玩"><meta property="og:type" content="website">
+<meta property="og:title" content="联盟探险日志 · 本地与联机试玩"><meta property="og:type" content="website">
 <meta property="og:description" content="选一位探险者，穿过会变化的森林，把战利品带回营地。点开即玩。">
 <meta property="og:url" content="https://vipshao-arch.github.io/mistpine-expedition/">
 <link rel="icon" href="./pine.svg">
@@ -29,6 +29,27 @@ footer{position:absolute;bottom:max(11px,env(safe-area-inset-bottom));font-size:
 button{cursor:pointer;background:#f7d69c;color:#172a2c;font-weight:600;border:1px solid #ffebbc;padding:.7em 2.3em;margin-top:16px;border-radius:5px}
 @media(orientation:portrait) and (max-aspect-ratio:9/10){#turn{display:grid;pointer-events:auto;padding:8vw}#turn img{width:74px}}
 @media(max-height:425px){footer{display:none}}
+</style><meta name="referrer" content="no-referrer"><style>/* Invitation panel shared between the lobby and the host. */
+:root{--pine:#061a22;--gold:#efc480;--paper:#fff2d6;--jade:#72e6cf;--sub:#adc6c5;--line:#aedbb836}
+.inv-card{width:100%;display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,32px);text-align:left}
+.inv-copy{flex:1;min-width:0}
+.inv-card h2{display:flex;align-items:center;gap:12px;letter-spacing:.04em;color:var(--paper);font:600 23px/1.4 "Microsoft YaHei",system-ui,sans-serif;margin:0}
+.inv-card h2:before{content:"";width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--gold);box-shadow:0 0 13px #ffc67442,inset 0 0 0 2px #102a31;background:var(--gold)}
+.inv-card p,.inv-note{color:var(--sub);font-size:14px;line-height:1.8;margin:9px 0 16px}
+.inv-card img{width:140px;height:140px;display:block;background:#fff;border-radius:6px;image-rendering:pixelated;outline:1px solid #f1d19e66;outline-offset:4px}
+.inv-url{display:flex;border:1px solid #b1d7c941;background:#06171ec7;border-radius:5px;padding:5px;gap:5px;align-items:center}
+.inv-url input{font:14px/1.4 Consolas,monospace;background:none;border:none;color:#b9ddd9;width:100%;min-width:0;flex:1;padding:7px;outline-offset:-2px}
+.inv-url button{background:#173f43;border:1px solid #48847e;color:#b4f9e4;padding:0 16px;height:38px;font-size:14px;line-height:1.2;white-space:nowrap;font-weight:600;margin:0}
+.inv-url button:hover{background:#205854}
+.inv-toast{min-height:1.5em;font-size:13px;line-height:1.5;margin-top:8px;color:var(--jade)}
+dialog{font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(125deg,#103038,#071921);color:var(--paper);border:1px solid #c9b18180;border-radius:12px;padding:30px;width:min(630px,93vw);max-height:94dvh;touch-action:pan-y;box-shadow:0 30px 130px #000b}
+dialog::backdrop{background:#000d15b8;backdrop-filter:blur(5px)}
+dialog button{cursor:pointer;border:1px solid #a5cec94d;background:#143138;color:#e6f8ef;border-radius:5px;font-size:15px;min-height:39px;line-height:1.3;margin-top:0;padding:10px 25px}
+dialog button:focus-visible,.inv-url input:focus-visible{outline:2px solid var(--gold)}
+dialog .inv-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:16px;gap:15px}
+.inv-footer span{color:var(--gold);font-size:13px;flex:1}
+@media(max-width:550px){.inv-card{flex-direction:column-reverse}.inv-copy{width:100%}.inv-card img{width:118px;height:118px}.inv-card h2{font-size:20px}dialog{padding:22px}.inv-url button{padding:0 10px}}
+@media(max-height:420px) and (orientation:landscape){dialog{padding:16px 20px}.inv-card img{width:105px;height:105px}.inv-card h2{font-size:18px}.inv-card p,.inv-note{margin:6px 0;font-size:13px}.inv-footer span{font-size:12px}dialog .inv-footer{margin-top:6px;padding-top:9px}}
 </style><meta property="og:image" content="https://vipshao-arch.github.io/mistpine-expedition/camp.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta property="og:image:alt" content="联盟探险日志的林间营地与选定英雄"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <canvas id="world" tabindex="0" aria-label="联盟探险日志 探险游戏"></canvas>
@@ -52,11 +73,114 @@ button{cursor:pointer;background:#f7d69c;color:#172a2c;font-weight:600;border:1p
 <div class="line"><span id="status" role="status">正在准备探险</span><span id="percent">0%</span></div>
 <div id="bar"><i></i></div><p id="hint">48.6 MB · 首次加载需要一点时间</p>
 <button type="button" id="retry" hidden>重新加载</button></section>
-<footer>单人试玩　·　进度保存在当前浏览器</footer></div>
+<footer>本地探险　·　局域网好友联机　·　<a href="https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.2/Alliance-Expedition-Log.html" rel="noopener noreferrer" style="color:inherit" target="_blank">下载单文件版</a></footer></div>
 <div id="turn"><section><img src="pine.svg" alt=""><h1>联盟探险日志</h1><p>请将设备转至横屏，或将窗口拉宽</p></section></div>
+<style>
+#entryDialog{width:min(630px,94vw);padding:clamp(17px,4vw,33px);overflow:auto}
+#entryDialog .inv-card{display:block}
+#entryDialog label{display:block;font-size:15px;line-height:1.65;margin:20px 0 9px;color:var(--paper)}
+#entryDialog input[type=text]{font:16px/1.4 Consolas,monospace;color:#ecf8f2;letter-spacing:0;user-select:text;touch-action:manipulation}
+#entryDialog .inv-url:focus-within{border-color:#6fc9c0;box-shadow:0 0 0 2px #58c6bd16}
+#entryDialog .inv-url input:focus{outline:none}
+#entryDialog #state{min-height:24px;font-size:14px;line-height:1.65;margin:8px 0;color:var(--jade)}
+#entryDialog #state.warn{color:#ffc09a}
+#entryDialog button{white-space:nowrap}
+#entryDialog button.main{background:linear-gradient(#ffe4ac,#dca456);border-color:#ffdd9c;color:#251806;min-width:130px}
+#entryDialog .inv-footer{margin-top:16px}
+#entryDialog form{margin:0}
+#entryDialog [hidden],#inviteDialog [hidden]{display:none!important}
+#entryDialog #managed{font-size:14px;margin-top:6px;color:#ffdda1}
+#entryDialog #browserJoin{display:block;max-width:100%;white-space:normal;font-size:14px;color:var(--jade);padding:9px 15px}
+#entryDialog button:disabled{opacity:.56;cursor:default}
+#entryDialog input:disabled{opacity:.72}
+#inviteDialog #another{margin-right:4px;padding:9px 16px}
+#inviteDialog .inv-footer{flex-wrap:wrap}
+#inviteDialog .inv-footer span{min-width:150px}
+@media(max-height:435px){
+ #entryDialog{padding:13px 20px} #entryDialog label{margin:5px 0} #entryDialog .inv-footer{margin-top:6px;padding-top:10px}
+ #entryDialog #state{font-size:13px;margin:5px 0;min-height:18px}
+ #entryDialog button{min-height:35px;padding:7px 18px}
+ #entryDialog .inv-card p{margin:7px 0}
+}
+</style>
+<dialog id="entryDialog" aria-labelledby="entryTitle">
+<form id="fileJoin" autocomplete="off" novalidate>
+<div class="inv-card"><h2 id="entryTitle">加入好友营地</h2>
+<p>房主先<a href="https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.2/Alliance-Expedition-Host-win-x64.zip" target="_blank" rel="noopener noreferrer" style="color:var(--jade)">下载 Windows 开服工具</a>，解压开服后点「复制邀请」。朋友连接同一局域网，在这里粘贴邀请。</p>
+<label for="friendLink">房主邀请链接</label>
+<div class="inv-url"><input id="friendLink" maxlength="168" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="粘贴带 #join= 的完整链接" aria-describedby="state"><button type="button" id="paste">粘贴</button></div>
+<div id="state" role="status" aria-live="polite"></div>
+<label id="managed" hidden><input id="trusted" type="checkbox"> 我已确认这是同一办公网内的可信房主，且该网络允许联机。</label>
+
+</div>
+<div class="inv-footer"><button id="leaveJoin" type="button">返回大厅</button><button id="joinBtn" type="submit" class="main">打开房主营地</button></div>
+</form></dialog>
+
 <script>
 "use strict";
-const files={"blocks":[["Build/engine-0-64052bf03a62cbff.bin",2097152],["Build/engine-1-0433a8c77a63ac57.bin",1923647],["Build/forest-0-45fd04538226fa70.bin",2097152],["Build/forest-1-57942cfebfe4a8e6.bin",2097152],["Build/forest-2-7f4c3ddd42d0eccd.bin",2097152],["Build/forest-3-2d8636f618c7e8d1.bin",2097152],["Build/forest-4-d0cab3c0a01dc365.bin",2097152],["Build/forest-5-e06b38c4bdec93b7.bin",2097152],["Build/forest-6-5d795190c406c01e.bin",2097152],["Build/forest-7-99064ee0d0ee7e9a.bin",2097152],["Build/forest-8-27387c38c140f091.bin",2097152],["Build/forest-9-05a58d26305e2219.bin",2097152],["Build/forest-10-fa9ca050faca542f.bin",2097152],["Build/forest-11-2c7086627fe94282.bin",2097152],["Build/forest-12-b04c146d5c3d9b67.bin",2097152],["Build/forest-13-dbed276ee76b00c8.bin",2097152],["Build/forest-14-843f524598df5368.bin",2097152],["Build/forest-15-ad905ae68b067c6d.bin",2097152],["Build/forest-16-57614caa00be4bfc.bin",2097152],["Build/forest-17-8e462aaa4afb2136.bin",2097152],["Build/forest-18-53835620a72afcb9.bin",2097152],["Build/forest-19-6cc9cb09957151c1.bin",2097152],["Build/forest-20-98c2cd9e62cb4071.bin",2097152],["Build/forest-21-a9463fe09bcc4fd3.bin",180796]],"loader":"Build/loader-8e5e44b2fb9658e0.js","framework":"Build/framework-2913c26a4334d907.js","code":2};
+// The static page launches the invited LAN game as a top-level page on its
+// own origin. It never sends invitations to GitHub or to an intermediary.
+(()=>{
+ const el=id=>document.getElementById(id);
+ const dialog=el("entryDialog"),input=el("friendLink"),state=el("state"),trust=el("trusted");
+ const join=el("joinBtn");
+ window.openCamp=async()=>{};
+ window.forestRoom={id:0,online:-1,risk:0,key:"",invite(){
+   if(dialog.open)return;
+   input.value="";inspect();dialog.showModal();input.focus();
+ }};
+ function help(message,error=false){state.textContent=message;state.classList.toggle("warn",error)}
+ function read(){
+   const value=input.value.trim();
+   const match=/^http:\/\/((?:\d{1,3}\.){3}\d{1,3}):18787\/#join=[a-f0-9]{48}$/.exec(value);
+   if(!match)return null;
+   const nums=match[1].split(".").map(Number),[a,b]=nums;
+   if(nums.join(".")!==match[1]||nums.some(x=>x>255)||!a||a>=224||a===169&&b===254)return null;
+   const self=match[1]==="127.0.0.1"||match[1]==="127.0.0.2";
+   if(a===127&&!self)return null;
+   return {url:value,host:match[1],self,private:self||a===10||a===192&&b===168||a===172&&b>=16&&b<=31};
+ }
+ function inspect(){
+   trust.checked=false;
+   const current=read();
+   el("managed").hidden=!current||current.private;
+   if(!input.value.trim())help("确认后将在此标签页打开房主营地。在线档案由房主保存。");
+   else if(!current)help(input.value.includes("#owner=")?"请勿使用房主控制台地址。请房主点「复制邀请」。":"邀请不完整，请保留 http:// 和 #join= 后的所有字符。",true);
+   else help(current.self?"本机邀请只适用于开服的电脑。":"将打开 "+current.host+" 的局域网页面，请确认房主可信。",!current.private);
+ }
+ el("fileJoin").onsubmit=e=>{
+   e.preventDefault();
+   const current=read();
+   if(!current){inspect();input.focus();return}
+   if(!current.private&&!trust.checked){help("请先确认房主与本机在同一可信网段。",true);trust.focus();return}
+   const target=current.url;
+   dialog.close();location.assign(target);
+ };
+ el("paste").onclick=async()=>{
+   try{
+     const text=(await navigator.clipboard.readText()).trim();
+     if(!dialog.open)return;
+     if(text.length>168||!text.startsWith("http://"))throw 0;
+     input.value=text;inspect();
+   }catch{help("请在输入框中直接粘贴完整邀请链接。",true)}
+   input.focus();input.select();
+ };
+ el("leaveJoin").onclick=()=>dialog.close();
+ dialog.addEventListener("close",()=>{input.value="";trust.checked=false;el("world").focus()});
+ for(const name of ["keydown","keyup","keypress","paste","beforeinput","input","copy","cut"]){
+   window.addEventListener(name,e=>{
+     if(!dialog.open)return;
+     if(name==="input"&&e.target===input)inspect();
+     e.stopImmediatePropagation();
+   },true);
+ }
+ window.addEventListener("pagehide",()=>{input.value="";trust.checked=false});
+})();
+
+</script>
+<script>
+"use strict";
+const files={"blocks":[["Build/engine-0-b87ef860a0cab98b.bin",2097152],["Build/engine-1-e709166544a04fe4.bin",1929406],["Build/forest-0-f429ad64c170f061.bin",2097152],["Build/forest-1-5fbc9936c73ab357.bin",2097152],["Build/forest-2-c9c4a640fea6e3cc.bin",2097152],["Build/forest-3-606b9bf32fb2f268.bin",2097152],["Build/forest-4-451471dd68af8242.bin",2097152],["Build/forest-5-c39a1d88b7a26427.bin",2097152],["Build/forest-6-c15caeb1dc344d79.bin",2097152],["Build/forest-7-e8d56bca515e7cc4.bin",2097152],["Build/forest-8-6eaa89de22438f13.bin",2097152],["Build/forest-9-db867d3d665b2c94.bin",2097152],["Build/forest-10-23f44b348e9238a1.bin",2097152],["Build/forest-11-3b460d103228a2d3.bin",2097152],["Build/forest-12-9bd0e8e4fcdecec4.bin",2097152],["Build/forest-13-c9e6d3c6a62adf5c.bin",2097152],["Build/forest-14-2b500a828928b639.bin",2097152],["Build/forest-15-0d3041e0078df600.bin",2097152],["Build/forest-16-c55cc66f3156d0ed.bin",2097152],["Build/forest-17-189195b3ea1cfeba.bin",2097152],["Build/forest-18-ec609f4b8d24be34.bin",2097152],["Build/forest-19-68746927d8fc7f95.bin",2097152],["Build/forest-20-73313190b00bc1b9.bin",2097152],["Build/forest-21-90801df0b96e30df.bin",162944]],"loader":"Build/loader-8e5e44b2fb9658e0.js","framework":"Build/framework-6e7c97b7f1798bc3.js","code":2};
 const elem=id=>document.getElementById(id);
 const cover=elem("cover"), canvas=elem("world"), retry=elem("retry");
 const touch=navigator.maxTouchPoints>0;
@@ -114,7 +238,7 @@ async function boot(){
  report(78,"正在准备探险者");
  elem("hint").textContent=mobile?"靠近宝箱，点开后选择「拾取全部」":"WASD 移动　空格普攻　Shift 拾取全部";
  const game=await createUnityInstance(canvas,{
-  dataUrl,codeUrl,frameworkUrl:files.framework,companyName:"ForestWorkshop",productName:"联盟探险日志",productVersion:"0.9.0",
+  dataUrl,codeUrl,frameworkUrl:files.framework,companyName:"ForestWorkshop",productName:"联盟探险日志",productVersion:"0.9.2",
   devicePixelRatio:Math.min(window.devicePixelRatio||1,mobile?1.35:1.5),
   autoSyncPersistentDataPath:true,arguments:touch?["-touch"]:[],
   showBanner:(msg,type)=>{if(type==="error")failed(new Error(msg));else console.warn(msg)}
