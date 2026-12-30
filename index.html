@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>雾杉林 · 森林探险</title>
+<meta name="description" content="踏入不断变化的林地，在遗迹中寻找战利品，挑战终点守卫，或及时撤离。浏览器直接试玩，进度保存在本机。">
+<meta name="theme-color" content="#071823"><meta name="color-scheme" content="dark">
+<meta property="og:title" content="雾杉林 · 森林探险"><meta property="og:type" content="website">
+<meta property="og:description" content="选一位探险者，穿过会变化的森林，把战利品带回营地。点开即玩。">
+<meta property="og:url" content="https://vipshao-arch.github.io/mistpine-expedition/">
+<link rel="icon" href="./pine.svg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#071823;color:#faedcc;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
+canvas{display:block;position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));outline:none;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#cover,#turn{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 48% 63%,#4b9082 0%,#20565a 24%,#102f3e 58%,#06141e 100%)}
+#cover[hidden],#turn,[hidden]{display:none}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+section{position:relative;width:min(86vw,450px);padding:0 5px;isolation:isolate;text-shadow:0 2px 10px #081e24}
+.emblem{width:clamp(44px,10vh,88px);height:auto;display:block;margin:0 auto 1.2vh;filter:drop-shadow(0 4px 17px #f3ab5044)}
+h1{margin:0 0 2vh;font-family:"STKaiti","KaiTi","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.31em;padding-left:.31em;font-size:clamp(36px,9vh,82px);line-height:1.4;color:#fff2cd}
+.subtitle{color:#bcddd1;letter-spacing:.37em;padding-left:.37em;font-size:clamp(12px,2vh,16px)}
+.line{display:flex;justify-content:space-between;align-items:center;color:#ffe3a5;font-size:14px;margin:clamp(18px,5vh,54px) 0 10px;letter-spacing:.09em}
+#bar{height:5px;position:relative;border:1px solid #83b1a652;background:#061c25}
+#bar i{display:block;height:100%;position:relative;background:linear-gradient(90deg,#b48652,#ffe7ab);width:0;transition:width .22s}
+#bar i:after{content:"";height:8px;width:8px;background:#ffe6a2;box-shadow:0 0 10px #ffbf64;transform:rotate(45deg);position:absolute;right:-3px;top:-2px}
+#hint,#turn p{font-size:clamp(12px,1.9vh,15px);color:#c7e3d9;margin:2.5vh 0 0;letter-spacing:.04em}
+footer{position:absolute;bottom:max(11px,env(safe-area-inset-bottom));font-size:12px;color:#a2bab4;letter-spacing:.1em}
+button{cursor:pointer;background:#f7d69c;color:#172a2c;font-weight:600;border:1px solid #ffebbc;padding:.7em 2.3em;margin-top:16px;border-radius:5px}
+@media(orientation:portrait) and (max-aspect-ratio:9/10){#turn{display:grid;pointer-events:auto;padding:8vw}#turn img{width:74px}}
+@media(max-height:425px){footer{display:none}}
+</style></head>
+<body>
+<canvas id="world" tabindex="0" aria-label="雾杉林 探险游戏"></canvas>
+<div id="cover">
+<svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMax slice" class="backdrop" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <path id="pine" d="M0 0 -21 57 -12 52 -35 97 -20 91 -51 145 -28 135 -63 200 -8 185 -7 231 6 231 8 185 66 202 33 142 52 149 25 95 38 102 14 52 22 57Z"/>
+ <g id="edge"><use href="#pine" transform="translate(0 103) scale(2.8)"/><use href="#pine" transform="translate(151 246) scale(2.25)"/><use href="#pine" transform="translate(254 405) scale(1.85)"/><use href="#pine" transform="translate(362 492) scale(1.38)"/><use href="#pine" transform="translate(449 592)"/><use href="#pine" transform="translate(502 638) scale(.83)"/></g>
+ <linearGradient id="haze" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0a202c" stop-opacity="0"/><stop offset="1" stop-color="#05121b"/></linearGradient>
+ </defs>
+ <path d="M0 216 244 345 285 323 601 566 816 532 965 479 1199 259 1308 319 1440 215V810H0Z" fill="#2d686a" opacity=".38"/>
+ <g fill="#133c45" opacity=".67"><use href="#edge" transform="translate(230 210) scale(.7)"/><use href="#edge" transform="translate(1217 191) scale(-.72 .76)"/></g>
+ <path d="M0 331 516 553 690 608 915 549 1052 475 1440 382V810H0Z" fill="#112e38" opacity=".55"/>
+ <g fill="#0a2933"><use href="#edge"/><use href="#edge" transform="translate(1440 -16) scale(-1 1)"/></g>
+ <path d="M0 380 233 552 505 682 721 724 1047 659 1391 403 1440 381V810H0Z" fill="#081b27"/>
+ <g fill="#061925"><use href="#edge" transform="translate(-122 89) scale(1.15)"/><use href="#edge" transform="translate(1519 48) scale(-1.09 1.23)"/></g>
+ <path fill="url(#haze)" d="M0 50h1440v760H0z"/>
+ <g fill="#fde097" opacity=".73"><circle cx="440" cy="374" r="2"/><circle cx="344" cy="432" r="2"/><circle cx="376" cy="491" r="1.6"/><circle cx="1053" cy="302" r="1.8"/><circle cx="987" cy="562" r="2"/><circle cx="972" cy="449" r="1.3"/><circle cx="1130" cy="469" r="2.4"/><circle cx="920" cy="212" r="1.7"/></g>
+</svg>
+<section><img src="pine.svg" class="emblem" alt=""><h1>雾杉林</h1><div class="subtitle">林地探索 · 搜集 · 撤离</div>
+<div class="line"><span id="status" role="status">正在准备探险</span><span id="percent">0%</span></div>
+<div id="bar"><i></i></div><p id="hint">41.2 MB · 首次加载需要一点时间</p>
+<button type="button" id="retry" hidden>重新加载</button></section>
+<footer>单人试玩　·　进度保存在当前浏览器</footer></div>
+<div id="turn"><section><img src="pine.svg" alt=""><h1>雾杉林</h1><p>请将设备转至横屏，或将窗口拉宽</p></section></div>
+<script>
+"use strict";
+const files={"blocks":[["Build/engine-0-1fbe27143ce6c85f.bin",2097152],["Build/engine-1-b5fc6bc529a62472.bin",1911394],["Build/forest-0-02f93424832eed91.bin",2097152],["Build/forest-1-08f12759c8218adf.bin",2097152],["Build/forest-2-c51c9a101fe2a4d5.bin",2097152],["Build/forest-3-90d52377d3153f07.bin",2097152],["Build/forest-4-a824ab1778228df9.bin",2097152],["Build/forest-5-f1c402029dd75b84.bin",2097152],["Build/forest-6-ee1514c4a2d2695a.bin",2097152],["Build/forest-7-48caad84b637bc78.bin",2097152],["Build/forest-8-37f27760b8fa36f0.bin",2097152],["Build/forest-9-6985f68bb955d7a3.bin",2097152],["Build/forest-10-1d6e6c6baf95d231.bin",2097152],["Build/forest-11-e20735bffad43155.bin",2097152],["Build/forest-12-71f448fcb28fdc4a.bin",2097152],["Build/forest-13-669be8d59abf19c6.bin",2097152],["Build/forest-14-a2a1a532a8d834b8.bin",2097152],["Build/forest-15-a2e92255f116ff88.bin",2097152],["Build/forest-16-d68e7b75f03e13ea.bin",2097152],["Build/forest-17-e5b9b4a7f473618f.bin",1120298]],"loader":"Build/loader-8e5e44b2fb9658e0.js","framework":"Build/framework-9c8197fb7a20588b.js","code":2};
+const elem=id=>document.getElementById(id);
+const cover=elem("cover"), canvas=elem("world"), retry=elem("retry");
+const touch=navigator.maxTouchPoints>0;
+const mobile=matchMedia("(pointer: coarse)").matches;
+retry.addEventListener("click",()=>location.reload());
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+function failed(problem){
+ console.error(problem);cover.hidden=false;
+ elem("status").textContent="暂时无法进入森林";
+ elem("hint").textContent=problem.help||"网络中断或资源加载失败，请重新加载。建议使用新版 Chrome、Edge 或 Safari。";
+ elem("percent").textContent="";retry.hidden=false;
+}
+function report(value,msg){
+ if(!retry.hidden)return;
+ const n=Math.max(0,Math.min(100,Math.round(value)));
+ elem("percent").textContent=n+"%";
+ document.querySelector("#bar i").style.width=n+"%";
+ elem("status").textContent=msg;
+}
+function script(src){return new Promise((done,fail)=>{
+ const s=document.createElement("script");s.src=src;s.onload=done;s.onerror=()=>fail(new Error(src));document.head.appendChild(s);
+})}
+async function boot(){
+ if(!window.WebAssembly||!window.DecompressionStream||!window.WebGL2RenderingContext)throw {help:"请使用支持 WebGL 2 的新版浏览器，开启硬件加速后重试。"};
+ const total=files.blocks.reduce((n,v)=>n+v[1],0);
+ let finished=0,cursor=0;
+ const data=[];
+ async function part(i){
+  const [path,size]=files.blocks[i];
+  for(let n=0;n<3;n++){
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),65000);
+   try{
+    const r=await fetch(path,{signal:controller.signal,cache:n===0?"force-cache":"reload"});
+    if(!r.ok)throw new Error(path+" HTTP "+r.status);
+    const bytes=await r.blob();
+    if(bytes.size!==size)throw new Error("incomplete "+path);
+    data[i]=bytes;finished+=size;
+    report(4+finished/total*65,"正在载入森林");return;
+   }catch(e){if(n===2)throw e;await new Promise(res=>setTimeout(res,500*(n+1)))}
+   finally{clearTimeout(timeout)}
+  }
+ }
+ async function worker(){while(cursor<files.blocks.length)await part(cursor++)}
+ report(3,"正在连接营地");
+ await Promise.all([script(files.loader),...Array.from({length:4},worker)]);
+ report(70,"正在展开地形");
+ async function inflate(pieces,type){
+  const bytes=new Blob(pieces).stream().pipeThrough(new DecompressionStream("gzip"));
+  return URL.createObjectURL(await new Response(bytes,{headers:{"Content-Type":type}}).blob());
+ }
+ const codeUrl=await inflate(data.slice(0,files.code),"application/wasm");
+ const dataUrl=await inflate(data.slice(files.code),"application/octet-stream");
+ data.length=0;
+ report(78,"正在准备探险者");
+ elem("hint").textContent=mobile?"靠近宝箱，点开后选择「拾取全部」":"WASD 移动　空格普攻　Shift 拾取全部";
+ const game=await createUnityInstance(canvas,{
+  dataUrl,codeUrl,frameworkUrl:files.framework,companyName:"ForestWorkshop",productName:"Mistpine Expedition",productVersion:"0.9.0",
+  devicePixelRatio:Math.min(window.devicePixelRatio||1,mobile?1.35:1.5),
+  autoSyncPersistentDataPath:true,arguments:touch?["-touch"]:[],
+  showBanner:(msg,type)=>{if(type==="error")failed(new Error(msg));else console.warn(msg)}
+ },f=>report(78+f*21,"正在点燃篝火"));
+ URL.revokeObjectURL(codeUrl);URL.revokeObjectURL(dataUrl);
+ if(!retry.hidden)return;
+ report(100,"营地已就绪");cover.hidden=true;canvas.focus();
+ const save=()=>game.SendMessage("Forest | Local session","Save");
+ window.addEventListener("pagehide",save);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+}
+boot().catch(failed);
+</script></body></html>
