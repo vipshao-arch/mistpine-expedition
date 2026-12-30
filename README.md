@@ -1,6 +1,8 @@
 # 联盟探险日志
 
-[打开网页试玩](https://vipshao-arch.github.io/mistpine-expedition/)　·　[下载单文件 HTML](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.2/Alliance-Expedition-Log.html)　·　[房主下载 Windows 开服工具](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.2/Alliance-Expedition-Host-win-x64.zip)
+[打开网页试玩](https://vipshao-arch.github.io/mistpine-expedition/) · [互动玩法图鉴](https://vipshao-arch.github.io/mistpine-expedition/guide/)　·　[下载单文件 HTML](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.3/Alliance-Expedition-Log.html)　·　[房主下载 Windows 开服工具](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.3/Alliance-Expedition-Host-win-x64.zip)
+
+**用微信分享给 iPhone 好友**　发送上方「打开网页试玩」的网址。请对方在 Safari 打开，横屏游玩。微信里的 HTML 附件预览无法保证运行游戏。只看玩法可以直接发[长图](guide/guide.jpg)、[九页图鉴](guide/guide.pdf)或[44 秒演示](guide/forest.mp4)。
 
 从十名英雄中选一位，进入不断变化的雾杉林。探索地标、打开宝箱、收集装备。地块会随着移动加载和卸载。趁附近的地形还在记忆中，可以沿原路折返。离得足够远再回去，可能就会遇见一片新林地。
 
@@ -34,7 +36,7 @@
 | 切换英雄、查看委托、地标交互 | U、M、Y |
 | 暂停、保存返回大厅 | Esc |
 
-推荐使用新版桌面 Chrome 或 Edge，开启硬件加速。触控按钮可以在操作设置中调整。首次网页载入约 49 MB。清除网站数据或启用无痕浏览可能导致进度丢失。房主程序使用局域网 HTTP 和 WebSocket，仅在可信网络内使用。
+推荐使用新版桌面 Chrome 或 Edge，开启硬件加速。手机横屏时默认使用双轮盘。如已有键鼠配置，打开「操作设置」切换到「双轮盘」。首次网页载入约 49 MB。清除网站数据或启用无痕浏览可能导致进度丢失。房主程序使用局域网 HTTP 和 WebSocket，仅在可信网络内使用。
 
 ## 素材说明
 

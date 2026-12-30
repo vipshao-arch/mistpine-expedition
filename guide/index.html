@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联盟探险日志 · 雾杉林玩法图鉴</title>
+<meta name="theme-color" content="#09292b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230d3533'/%3E%3Cpath fill='%23ffd381' d='M32 6 19 27h6l-11 16h14v10h8V43h14L39 27h6Z'/%3E%3C/svg%3E">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="联盟探险日志 · 雾杉林玩法图鉴"><meta property="og:description" content="走远再回来，宝箱还在吗？用一段 44 秒动画看懂地块变化，再试一次只有 5 秒的抢宝选择。">
+<meta property="og:url" content="https://vipshao-arch.github.io/mistpine-expedition/guide/"><meta property="og:image" content="https://vipshao-arch.github.io/mistpine-expedition/guide/cover.jpg">
+<meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="金色斗篷旅人站在雾杉林上方，望向远方的古堡">
+<link rel="canonical" href="https://vipshao-arch.github.io/mistpine-expedition/guide/">
+<meta name="description" content="走远再回来，宝箱还在吗？用一段 44 秒动画看懂地块变化，再试一次只有 5 秒的抢宝选择。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;color:#15372f;background:#f6f4ea;font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif;--gold:#ffd07e;--dark:#0b2829;--teal:#217263;--cream:#fff7dd;--serif:"Songti SC","STZhongsong","SimSun",serif}svg{display:block}a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer;border:none;background:none;color:inherit}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #db9741;outline-offset:5px}button:disabled{opacity:.4;cursor:default}p,h1,h2,h3,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.27}h2{font-size:clamp(32px,3.3vw,54px);letter-spacing:.01em}h3{font-size:26px}p{line-height:1.95;color:#4e6259}.wrap{width:min(86%,1240px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;height:90px;position:relative;z-index:2;border-bottom:1px solid #fffae62b}.logo,nav,.row,.actions{display:flex;align-items:center}.logo{gap:12px;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.12em}.logo svg{width:42px;height:42px;color:var(--gold)}nav{gap:38px;font-size:15px}nav a:hover,footer a:hover{color:var(--gold)}.cover{position:relative;isolation:isolate;color:var(--cream);background:#0a2829;min-height:clamp(650px,83vh,900px);overflow:hidden;display:flex;flex-direction:column}.panorama,.cover:before,.cover:after{position:absolute;inset:0;z-index:-3;width:100%;height:100%}.cover:before,.cover:after{content:"";z-index:-2;background:linear-gradient(90deg,#061f25f5 0%,#082729cb 23%,#0b272a78 40%,transparent 64%)}.cover:after{background:linear-gradient(180deg,#071d23b0,transparent 24%,transparent 66%,#082327b3 89%,#082327);z-index:-1}.top{padding:60px 0 88px;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.kicker{letter-spacing:.2em;color:#287160;font-weight:700;font-size:14px;line-height:1.55;margin-bottom:18px}.cover .kicker,.dark .kicker{color:var(--gold)}h1{font-size:clamp(74px,7.6vw,124px);letter-spacing:.065em;font-weight:800;line-height:1.14;margin:0 0 20px -4px}.top h2{font-size:clamp(26px,2.22vw,36px);font-weight:500;letter-spacing:.06em}.top p{color:#e0ebe2;margin:22px 0 32px;max-width:445px;font-size:17px}.cta{font-weight:700;font-size:16px;letter-spacing:.04em;background:var(--gold);color:#112b27;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 27px;border-radius:5px;transition:.2s}.cta:hover{background:#ffe4aa;transform:translateY(-2px)}.cta svg{width:21px;height:21px}.footnote{padding:0 0 29px;display:flex;justify-content:space-between;color:#c1d4c5;font-size:14px;letter-spacing:.08em}.footnote b{color:var(--gold);font-weight:500}.section{padding:clamp(64px,7vw,108px) 0}.head{display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:42px}.head p{max-width:425px}.route{display:grid;grid-template-columns:1.63fr 1fr;align-items:center;gap:5%}.map{position:relative;isolation:isolate;border-radius:15px;overflow:hidden;background:#10302b;color:var(--cream);aspect-ratio:87/54;box-shadow:0 15px 35px #10342d1a}.map>svg{width:100%;height:100%}.map .seg{transition:.3s}.spot{position:absolute;color:var(--cream);background:#143833;border:1.5px solid #dabe83;border-radius:50%;width:44px;aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #132d2550}.spot.active{background:var(--gold);color:var(--dark);box-shadow:0 0 0 6px #ffc36a3b,0 0 32px #fff3b862}.spot svg{width:24px;height:24px}.spot span{position:absolute;white-space:nowrap;top:calc(100% + 6px);background:#092527ed;color:#ffefc7;font-size:14px;border-radius:3px;padding:1px 8px}.steps{border-top:1px solid #c8d2c5}.step{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 0;color:#3a5850;font-weight:600;font-size:17px}.step svg{height:23px;width:23px;color:#62877a;flex:none}.step.active,.step.active svg{color:#146655}.step:after{content:"+";font-size:21px;font-weight:400;margin-left:auto}.step.active:after{content:"−"}.item{border-bottom:1px solid #c8d2c5}.item p{margin:-3px 0 17px 37px;font-size:16px;line-height:1.8}.mapcap{margin:16px 0 0;font-size:14px;color:#546b62}.dark{color:var(--cream);background:#0c2c2c}.dark p{color:#c0d5c8}.meet{display:grid;grid-template-columns:1fr 1.1fr;gap:8%;align-items:center}.meet h2{margin-bottom:24px}.meet .copy p{margin-bottom:16px}.encounter{background:radial-gradient(ellipse at center,#245346,#0a2425 78%);border:1px solid #3b5950;border-radius:16px;text-align:center;overflow:hidden}.encounter svg{width:100%}.encounter .result{min-height:64px;color:#ffde9b;padding:10px 16px 16px;font-size:16px}.actions{flex-wrap:wrap;gap:10px;margin-top:27px}.choice{color:#ffe5b4;font-size:15px;padding:9px 16px;border:1px solid #b8985c;border-radius:5px}.choice.on,.choice:hover{background:#f3cb86;color:#102927}.counter{font-family:var(--serif);font-size:56px;font-weight:bold;fill:#ffdc91}.agent{transition:transform .8s,opacity .8s}.hidden{visibility:hidden}.tools{background:#e5ebdf}.pack{display:grid;grid-template-columns:1fr 1.2fr;gap:8%;align-items:center}.pack h2{margin-bottom:24px}.pack p{margin:16px 0}.scale{padding:32px 36px 27px;background:#f9f8ef;border:1px solid #ccdac7;border-radius:14px;box-shadow:0 12px 20px #153c2707}.label{display:flex;justify-content:space-between;align-items:center;gap:10px}.label b{font-size:20px;color:#176655}input[type=range]{width:100%;margin:16px 0 24px;accent-color:#1b6857;cursor:pointer}.bar{display:flex;background:#e8e9dd;margin:9px 0 19px;border-radius:4px;overflow:hidden;height:18px}.bar i{transition:width .22s}.bar i:first-child{background:#207861}.bar i:nth-child(2){background:#dfaa50}.bar i:last-child{background:#974f3e}.lg{display:flex;gap:16px;font-size:14px;flex-wrap:wrap;margin-top:25px}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--bg)}.note{font-size:14px;line-height:1.8;border-top:1px solid #bcccbc;padding-top:14px;margin-top:20px;color:#526b5f}.return{margin-top:59px;padding-top:42px;border-top:1px solid #bfd0bf;display:grid;grid-template-columns:1fr 1.2fr;gap:8%;align-items:center}.return p{margin-top:12px}.return svg{width:100%}.build{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.build p{margin-top:19px}.gear{background:#183e37;padding:28px 30px;border-radius:14px;color:#fff4d5}.socket{width:60px;height:60px;background:#11332f;color:#f6ce82;position:relative;display:grid;place-items:center;border:1px solid #998758;border-radius:9px}.socket svg{height:32px;width:32px}.rack{display:flex;gap:8px;margin:22px 0}.gear .row{gap:15px;margin-bottom:10px}.gear p{color:#d0e5d8;margin:10px 0;font-size:15px}.gear .row strong{font-size:22px}.gear button{margin-top:8px}.gear .stat{color:#ffcf79}.gear .socket:nth-child(2n){color:#95e1ce;border-color:#5d9b8b}.end{background:#0e2e2c;padding:56px 0;color:#f9edd0}.end .wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}.end p{color:#b4cdbe;margin-top:12px}.end a{white-space:nowrap;border:1px solid #62776b;padding:8px 17px;border-radius:4px}#heroArt{overflow:hidden}
+@media(max-width:950px){.wrap{width:90%}nav{gap:20px}.head{display:block}.head p{margin-top:20px;max-width:580px}.route,.meet,.pack,.return,.build{grid-template-columns:1fr;gap:30px}.route figure,.encounter,.scale,.gear{max-width:690px;width:100%;margin:auto}.cover:before{background:linear-gradient(90deg,#0b2629eb,transparent 95%)}.top p{max-width:400px}.return svg{max-width:640px}.kicker{margin-bottom:13px}}
+@media(max-width:680px){.wrap{width:89%}header{height:69px}.logo{font-size:18px;gap:6px}.logo svg{width:33px}nav{font-size:14px;gap:15px}nav a:nth-child(3),nav a:nth-child(4){display:none}.cover{min-height:750px;background:#09292b}.panorama{height:65%;top:auto;bottom:0}.cover:before{background:linear-gradient(#09292b 35%,#09292b8a 50%,transparent 65%)}.cover:after{background:linear-gradient(transparent 79%,#082327)}.top{padding:48px 0 230px;justify-content:flex-start}.top h1{font-size:clamp(49px,13vw,70px);margin-bottom:18px}.top h2{font-size:22px}.top p{font-size:16px;margin:14px 0 23px;line-height:1.75}.top .kicker{font-size:13px}.cta{padding:10px 21px}.footnote{font-size:12px;letter-spacing:0}.footnote span:last-child{display:none}.spot{width:32px}.spot svg{width:18px;height:18px}.spot span{font-size:12px;padding:0 4px}.head{margin-bottom:25px}.head p{margin-top:13px}.section{padding:54px 0}.scale,.gear{padding:21px 17px}.socket{width:14.5%;height:auto;aspect-ratio:1}.socket svg{width:70%;height:70%}.choice{padding:8px 11px}.end .wrap{align-items:flex-start;flex-direction:column}.encounter .result{font-size:15px}.label b{font-size:18px}.lg{gap:9px}.lg span{font-size:13px}.return{margin-top:42px}.actions{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#world{background:#e7eee1;color:#15372f}
+#world .head{margin-bottom:34px}
+#world .head p{max-width:455px}
+.explainer{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(320px,1fr);align-items:stretch;gap:4.5%}
+.viewer{background:#092727;color:#fff5d9;border-radius:16px;overflow:hidden;box-shadow:0 14px 35px #183d311b;display:flex;flex-direction:column}
+.sceneWrap{position:relative;aspect-ratio:1.78;flex:1;min-height:340px;overflow:hidden}
+#glade{position:absolute;inset:0;width:100%;height:100%;display:block}
+.telemetry,.keyline{position:absolute;display:flex;align-items:center;pointer-events:none;gap:10px;left:18px;right:18px;justify-content:space-between;font-size:14px}
+.telemetry{top:15px;font-variant-numeric:tabular-nums}.telemetry span{padding:5px 11px;background:#061f20d9;border:1px solid #8cae8e45;border-radius:5px}
+.telemetry #trackinfo{color:#ffda92}.keyline{bottom:12px;justify-content:center;gap:24px;color:#dae9d9}
+.keyline span{display:flex;gap:7px;align-items:center}
+.keyline span:before{content:"";width:13px;height:13px;background:#67946b;border-radius:3px;border:1px solid #a9d68f}
+.keyline span:nth-child(2):before{background:#294645;border:1px dashed #94baa9}
+.keyline span:nth-child(3):before{background:#0e2729;border-color:#547273}
+.keyline.dual span:first-child:before{background:#efae4c;border-color:#ffdd8f}
+.keyline.dual span:nth-child(2):before{background:#61d4af;border:1px solid #98ffe5}
+.keyline.dual span:last-child:before{background:#59addd;border-color:#a1d6ea}
+.transport{display:flex;align-items:center;gap:16px;padding:9px 16px;background:#092727;border-top:1px solid #aecab52e}
+.transport button{display:grid;place-items:center;height:40px;width:40px;flex:none;border-radius:50%;color:#ffda92}
+#playWorld{background:#ffd17e;color:#112e2b}#playWorld:hover{background:#ffe5ab}
+#restartWorld:hover{background:#26443f}
+#seekWorld{min-width:40px;flex:1;margin:0;accent-color:#ffd17e;cursor:ew-resize;height:32px}
+#worldTime{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.chapters{display:flex;flex-direction:column;justify-content:center;gap:30px}
+#worldTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#worldTabs button{font-size:15px;line-height:1.4;min-height:48px;border:1px solid #abc4b3;border-radius:6px;padding:7px 2px;background:#f0f5ec}
+#worldTabs button:hover{border-color:#246456}
+#worldTabs button[aria-pressed=true]{background:#175c4e;border-color:#175c4e;color:#fff9dd}
+#worldHead{color:#144e42;font-size:clamp(23px,2vw,31px)}
+.story{min-height:165px}.story p{margin-top:13px;line-height:1.87;color:#364f45;font-size:17px}
+.worldExtra{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}
+.worldExtra button,.worldExtra a{color:#1b6655;font-weight:600;min-height:36px;display:inline-flex;align-items:center;gap:7px;padding:0;border-bottom:1px solid #78a692}
+.worldExtra a{font-weight:400}.worldExtra button:hover,.worldExtra a:hover{color:#0a362f;border-color:currentColor}
+p.worldCaption{margin-top:22px;font-size:14px;color:#516d5e}
+@media(max-width:1100px){header nav{gap:20px}.explainer{gap:3%}.chapters{gap:18px}}
+@media(max-width:950px){.explainer{grid-template-columns:1fr;gap:24px}.sceneWrap{flex:none;min-height:0}.chapters{gap:20px}#worldTabs{grid-template-columns:repeat(6,1fr)}.story{min-height:0}#world .head p{max-width:none}header nav a:last-child{display:none}}
+@media(max-width:680px){#world .section{padding-top:46px}#world .head{margin-bottom:19px}#world .head p{font-size:16px;line-height:1.7}#worldTitle{font-size:clamp(26px,7.4vw,32px)}.viewer{border-radius:11px}.sceneWrap{aspect-ratio:1.19}.telemetry,.keyline{font-size:12px;left:8px;right:8px;gap:8px}.telemetry{top:8px}.telemetry span{padding:3px 6px}.keyline{bottom:8px;gap:13px}.keyline span{gap:4px}.keyline span:before{height:9px;width:9px}.transport{gap:7px;padding:7px 8px}.transport button{width:35px;height:35px}#worldTime{font-size:12px}.explainer{gap:17px}#worldTabs{grid-template-columns:repeat(3,1fr);gap:6px}#worldTabs button{min-height:39px;font-size:14px}.story p{font-size:16px;line-height:1.7;margin-top:9px}.chapters{gap:14px}.story{min-height:131px}.worldExtra{gap:14px}p.worldCaption{margin-top:16px}.top .kicker{font-size:12px}}
+@media(max-width:360px){.telemetry{font-size:11px}.keyline{font-size:11px;gap:8px}header nav{gap:9px;font-size:13px}}
+
+/* WeChat and mobile browser layout. Keep pinch zoom enabled. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:14px}
+body{-webkit-tap-highlight-color:#57cfad40;overflow-wrap:break-word}
+[hidden]{display:none!important}
+::selection{background:#efd599;color:#09282b}
+button{font-family:inherit}
+#chapterToggle,#chaptersMenu{display:none}
+#decisions{scroll-margin-top:10px}
+#play .kicker{color:#ffd37d}
+#play .finalActions{display:flex;flex-direction:column;align-items:stretch;gap:14px;text-align:center}
+.end b{color:#fdf1ce}.end p{max-width:760px;color:#c3d9cc}.end p:last-child{font-size:14px;color:#adccbe}
+.end .cta{padding:13px 30px;border:0;color:#0a2829}.end .cta:hover{color:#0a2829}
+#worldTabs button,#chapterToggle,.spot,.choice,.cta,.step{touch-action:manipulation}
+input[type=range]{touch-action:pan-y}
+@supports not (aspect-ratio:1/1){.map{height:50vw}.sceneWrap{height:44vw}.spot{height:44px}.socket{height:54px}}
+@media(max-width:950px){
+header nav{display:none}header{height:66px}.logo{font-size:19px;letter-spacing:.06em}
+#chapterToggle{display:flex;align-items:center;color:#fdf3d5;gap:9px;font-size:15px;min-height:44px;padding:0 0 0 8px}
+#chapterToggle svg{width:18px;height:16px}.logo svg{width:33px;height:33px}
+#chaptersMenu{display:grid;position:absolute;right:5.5%;left:5.5%;top:66px;grid-template-columns:1fr 1fr;gap:1px;z-index:5;background:#365956;border:1px solid #446a5e;border-radius:10px;overflow:hidden;box-shadow:0 14px 37px #071f21ad}
+#chaptersMenu a{text-align:center;color:#fff2ce;background:#103734;line-height:3.35;font-size:16px}
+#chaptersMenu a:active{color:#17332c;background:#ffd380}
+#chaptersMenu a:last-child{color:#ffda87}.end .wrap{flex-direction:column;align-items:stretch}
+#play .finalActions{flex-direction:row;align-items:center;flex-wrap:wrap}
+}
+@media(max-width:680px){
+:root{scroll-padding-top:9px}.wrap{width:89%}
+.top{padding-top:36px;padding-bottom:230px}.top h1{font-size:clamp(46px,13vw,65px);letter-spacing:.05em;margin-bottom:18px}
+.top .kicker{margin-bottom:12px;font-size:13px}
+.cover{min-height:clamp(680px,94vh,825px);min-height:clamp(680px,94svh,825px)}
+.top h2{font-size:clamp(19px,5.45vw,25px)}.top p{font-size:clamp(14px,4.1vw,17px);margin-top:14px}
+.cover .panorama{height:64%}.cover:before{background:linear-gradient(#09292b 36%,#09292ba6 48%,transparent 65%)}
+.footnote{padding-bottom:21px;font-size:13px}
+h2{font-size:clamp(24px,6.75vw,32px)}h3{font-size:clamp(21px,5.65vw,27px)}
+#world{scroll-margin-top:-6px}#world .section,.section,.end{padding:40px 0}
+.section p{line-height:1.77}#world .head{margin-bottom:16px}
+#world .head p{margin-top:10px}.head p{margin-top:12px}
+#worldTabs button,#playWorld,#restartWorld{min-height:42px}
+#worldTabs button{padding:4px 2px}
+#playWorld,#restartWorld{width:40px;height:40px;min-height:40px}
+.story{min-height:137px}.story p{font-size:16px}
+.transport{gap:6px;padding:7px 7px}#seekWorld{height:40px}
+.spot{width:35px}.spot:after{content:'';position:absolute;inset:-6px}
+.spot span{top:calc(100% + 3px);font-size:12px}.spot svg{width:19px;height:19px}
+.route,.meet,.pack,.return,.build{gap:21px}
+.step{padding:12px 0;font-size:17px}.item p{margin-left:0}.mapcap{margin-top:13px}
+.meet h2,.pack h2{margin-bottom:14px}.meet .copy p{margin-bottom:13px}
+.actions{gap:7px;display:grid;grid-template-columns:repeat(3,1fr);margin-top:21px}
+.actions .choice{font-size:15px;padding:0;min-height:45px}
+.encounter .result{font-size:15px;line-height:1.6;min-height:73px;text-align:left}
+.encounter svg text:not(.counter){font-size:21px}
+.scale{padding:18px 15px}.scale input{height:32px;margin:4px 0 12px}
+.label{font-size:15px}.label b{white-space:nowrap;font-size:17px}.bar{margin:6px 0 14px}
+.lg{margin-top:17px;font-size:13px;gap:8px}.lg span:before{margin-right:4px}.note{margin-top:13px}
+.return{margin-top:30px;padding-top:30px}.return text{font-size:22px}
+.gear .choice{min-height:45px}.gear .row{flex-wrap:wrap}.gear .stat{font-size:15px}.gear p{font-size:16px}
+.rack{gap:6px}.end .wrap{gap:21px}.end .cta,.end a{font-size:15px;padding:10px 18px}
+.end{padding-bottom:calc(35px + env(safe-area-inset-bottom))}
+@supports not (aspect-ratio:1/1){.sceneWrap{height:73vw}.spot{height:34px}.socket{height:11vw}.map{height:55vw}}
+}
+@media(max-width:365px){.top{padding-top:29px}.cover{min-height:670px}.top p{font-size:14px}.logo{font-size:17px}.logo svg{width:29px}.footnote{font-size:12px}.top h2{font-size:18px}.sceneWrap{min-height:249px}.worldExtra{gap:9px;font-size:13px}.label{font-size:14px}.label b{font-size:15px}.lg{gap:6px;font-size:12px}.actions .choice{font-size:14px}.spot{width:31px}.gear{padding:18px 14px}.scale{padding:17px 12px}.end a,.end .cta{padding:10px 15px}.story{min-height:151px}}
+
+/* The book, poster and standard video are readable without running any script. */
+#paperGuide{background:#09292b;color:#fff6dc;max-width:640px;margin:auto;text-align:center;min-height:100vh;padding-bottom:36px}
+#paperGuide img{display:block;width:100%;height:auto;max-width:100%;border:0}
+#paperGuide .readerNav{display:flex;justify-content:space-evenly;align-items:center;flex-wrap:wrap;gap:5px;padding:12px 8px;font-size:15px;border-bottom:1px solid #39554a}
+#paperGuide .readerNav a,#paperGuide .link{padding:8px 9px;color:#ffda91;text-decoration:underline;text-decoration-color:#b59051;text-underline-offset:5px}
+#paperGuide video{display:block;background:#092829;width:100%;height:auto;max-height:78vh;margin:0 auto;object-fit:contain;aspect-ratio:9/16}
+#paperGuide .clips{padding:24px 12px;margin:0 auto;background:#092728}
+#paperGuide h2{font-size:23px;margin:0 0 14px}
+#paperGuide .hint{font-size:14px;line-height:1.7;color:#d1e7da;margin:13px auto 0;max-width:34em}
+#paperGuide .clipLinks{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px 0 0;flex-wrap:wrap;font-size:15px}
+#paperGuide .thumb{font-size:0}
+#paperGuide .album img+img{border-top:2px solid #607366}
+#paperGuide .atEnd{display:inline-block;margin-top:22px;font-size:16px}
+#paperGuide .goLive,#richBook{display:none}
+.canExplore #paperGuide .goLive{display:inline-flex}
+.viewLive #paperGuide{display:none}.viewLive #richBook{display:block}
+#richBook .nativeLink{font-size:15px;display:inline-block;color:#196853;border-bottom:1px solid #719587;line-height:1.65;padding:8px 0 5px;font-weight:650;margin-right:21px}
+#richBook .mediaOptions{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-top:8px}
+@media(max-width:365px){#paperGuide .readerNav{font-size:14px}#paperGuide .readerNav a{padding:7px 3px}#richBook .nativeLink{font-size:14px}}
+
+</style></head>
+<body>
+<article id="paperGuide" aria-label="玩法图鉴 · 图片与视频">
+<div class="readerNav"><a href="#movie">44 秒视频</a><a href="#photos">九张图解</a><a href="#start" class="goLive">互动版</a></div>
+<div class="thumb"><img src="01.jpg" width="720" height="1080" alt="联盟探险日志 · 封面（第 1 页）" loading="lazy"></div>
+<div class="clips" id="movie">
+<h2>森林如何变化？</h2>
+<video id="nativeMovie" controls playsinline webkit-playsinline x5-playsinline preload="none" width="720" height="1280" poster="poster.jpg" src="forest.mp4" aria-label="44 秒地块变化演示，字幕已写入画面">往下滑可直接看图。</video>
+<p class="hint">不方便播放时，可往下滑看九张图，或打开独立视频。</p>
+<div class="clipLinks"><a class="link" href="forest.mp4">单独看视频</a><a class="link" href="guide.pdf">翻页 PDF</a><a class="link" href="guide.jpg">一张长图</a><a class="link goLive" href="#world">试试互动</a></div>
+</div>
+<div class="album" id="photos"><img src="02.jpg" width="720" height="1080" alt="联盟探险日志 · 探索积分（第 2 页）" loading="lazy"><img src="03.jpg" width="720" height="1080" alt="联盟探险日志 · 森林记忆（第 3 页）" loading="lazy"><img src="04.jpg" width="720" height="1080" alt="联盟探险日志 · 地块遗忘（第 4 页）" loading="lazy"><img src="05.jpg" width="720" height="1080" alt="联盟探险日志 · 世界交汇（第 5 页）" loading="lazy"><img src="06.jpg" width="720" height="1080" alt="联盟探险日志 · 五秒抢拾（第 6 页）" loading="lazy"><img src="07.jpg" width="720" height="1080" alt="联盟探险日志 · 切换英雄（第 7 页）" loading="lazy"><img src="08.jpg" width="720" height="1080" alt="联盟探险日志 · 撤离得失（第 8 页）" loading="lazy"><img src="09.jpg" width="720" height="1080" alt="联盟探险日志 · 失物找回（第 9 页）" loading="lazy"></div>
+<a class="link atEnd" href="#paperGuide">回到封面 ↑</a>
+<a class="link atEnd" href="https://vipshao-arch.github.io/mistpine-expedition/">游戏试玩</a>
+</article>
+<div id="richBook">
+<main>
+<section class="cover" id="start">
+<svg class="panorama" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="披着橘色斗篷的冒险者在雾杉林上方远眺日照山谷，古堡守在河谷尽头"><g id="heroArt"></g></svg>
+<header class="wrap"><a class="logo" href="#start"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M8 31 20 12 25 21 29 16 40 32 27 32 23 37 18 31Z"/><path d="M16 21 21 23 25 21M24 1v7M24 40v7M1 24h7M40 24h7"/></svg>联盟探险日志</a><nav aria-label="章节"><a href="#world">动态世界</a><a href="#route">玩法路线</a><a href="#cross">合作博弈</a><a href="#profit">撤离得失</a><a href="#loadout">流派构筑</a></nav><button type="button" id="chapterToggle" aria-expanded="false" aria-controls="chaptersMenu">目录 <svg viewBox="0 0 18 16" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M2 3h14M2 8h14M2 13h14"/></svg></button></header><div id="chaptersMenu" hidden><a href="#world">动态世界</a><a href="#route">玩法路线</a><a href="#cross">合作与抢拾</a><a href="#profit">撤离与找回</a><a href="#loadout">切换英雄</a><a href="#movie">图文与视频</a></div>
+<div class="wrap top"><div class="kicker">雾杉林　 /　互动图鉴</div>
+<h1>玩法图鉴</h1>
+<h2>背包越满，下一步越难选。</h2>
+<p>撤离圈亮了，林子深处还有一只宝箱。<br>现在带着收获回家，还是再往前走一步？</p>
+<a class="cta" href="#world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15M16 6v15"/></svg>看森林变化　44 秒</a></div>
+<div class="wrap footnote"><span>俯视角动作战斗　 /　随机成长　 /　搜打撤</span><span>两次折返　<b>六段</b> 地块演示</span></div>
+</section>
+<section id="world" aria-labelledby="worldTitle">
+ <div class="wrap section">
+   <div class="head"><div><div class="kicker">核心玩法　/　动态世界</div><h2 id="worldTitle">走过的路，还会在吗？</h2></div>
+   <p>记住林口的宝箱。跟着金色斗篷折返两次，看看走出 68 米和 130 米再回头，有什么不同。</p></div>
+   <div class="explainer">
+    <div class="viewer">
+     <div class="sceneWrap">
+      <canvas id="glade" width="864" height="480" role="img" aria-label="金色探险者开箱后两次折返，随后与来自另一片森林的蓝色探险者走入共享遗迹。"></canvas>
+      <div class="telemetry"><span id="readout"></span><span id="trackinfo"></span></div>
+      <div class="keyline" id="keyline"><span>活动地块</span><span>保留记忆</span><span>尚无记录</span></div>
+     </div>
+     <div class="transport">
+      <button id="playWorld" aria-label="播放动画"></button>
+      <input id="seekWorld" type="range" min="0" max="440" value="0" step="1" aria-label="演示时间，左右方向键微调">
+      <span id="worldTime">00 / 44 秒</span>
+      <button id="restartWorld" title="从头播放" aria-label="从头播放"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
+     </div>
+    </div>
+    <div class="chapters">
+     <div id="worldTabs" role="group" aria-label="定位到一个玩法片段"></div>
+     <div class="story" aria-live="off"><h3 id="worldHead"></h3><p id="worldText"></p></div>
+     <div class="worldExtra"><button id="newSeed" title="生成另一组随机地形，从头播放"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 7h2v2H7zM15 7h2v2h-2zM11 11h2v2h-2zM7 15h2v2H7zM15 15h2v2h-2z"/></svg>换一片森林</button><a href="#cross">体验交汇后的选择</a></div>
+    </div>
+   </div>
+   <div class="mediaOptions"><a class="nativeLink" href="#movie">播放普通视频</a><a class="nativeLink" href="#photos">查看图解</a><a class="nativeLink" href="guide.pdf">翻页 PDF</a></div>
+<p class="worldCaption">点章节可定格，拖动进度条能回看。格线、距离和时间用于演示，游戏里可以无缝穿行。</p>
+ </div>
+</section>
+
+<section id="route" class="wrap section">
+<div class="head"><div><div class="kicker">探索与选择</div><h2>从林口到终点，你来选路</h2></div><p>首条线路攒满 420 分，终点守卫才会现身。新地块加 1 分，开箱加 3 分，祭坛加 4 分。做委托、打怪和清营也能得分，击败玩家不加分。</p></div>
+<div class="route"><figure><div class="map"><svg viewBox="0 0 870 540" id="woods" role="img" aria-label="林间路线图，营地有一条提前撤离的支路"></svg></div><figcaption class="mapcap">点地图上的图标查看每一步。虚线仅为路线示意，实际探索没有导航线。</figcaption></figure>
+<div class="steps" id="steps"></div></div>
+</section>
+<section id="cross" class="dark section"><div class="wrap meet"><div class="copy">
+<div class="kicker">风险探险　/　真人 1 对 1</div><h2>刚才的队友，<br>五秒后就能攻击你。</h2>
+<p>你们在共享遗迹里暂时联手。守卫刚倒地，装备就掉在两人中间。现在只能逐件点选，谁先捡到就归谁。</p>
+<p>5 秒后恢复敌对。先抢装备，还是给自己留条退路？点一个选项，看看会发生什么。</p>
+<div class="actions" id="decisions"><button class="choice" data-choice="0">先抢装备</button><button class="choice" data-choice="1">拉开距离</button><button class="choice" data-choice="2">占住出口</button></div></div>
+<div class="encounter"><svg id="duo" viewBox="0 0 570 350" role="img" aria-label="合作保护期内，两名探险者在战利品和撤离点之间选择站位"></svg><div class="result" id="decision" aria-live="polite">合作目标完成，地上的传说装备还没有主人。</div></div>
+</div></section>
+<section class="tools section" id="profit"><div class="wrap">
+<div class="pack"><div><div class="kicker">撤离与损失</div><h2>这趟能带走多少？</h2>
+<p>中途离开也能带走好东西。把最舍不得丢的东西放进保险箱。脱战后存入需要 3 秒，高品质装备还会占掉更多格子。若把空间都留给神话装备，普通材料就得留在包里冒险。</p>
+<p>进入普通撤离圈坚持 5 秒，圈内可以边打边走，出圈就重新计时。紧急撤离需要原地坚持 8 秒，受伤或主动移动都会中断。</p></div>
+<div class="scale"><div class="label"><label for="qty">普通背包里的材料</label><b id="amount">100 份</b></div><input id="qty" type="range" min="10" max="200" step="10" value="100">
+<div class="label"><label for="rate">被怪物击败时的保留比例</label><b id="percent">30%</b></div><input id="rate" type="range" min="30" max="60" step="6" value="30">
+<div id="bars" aria-live="polite"></div><div class="lg"><span style="--bg:#207861">确定带回</span><span style="--bg:#dfaa50">等待找回</span><span style="--bg:#974f3e">掉落可被抢</span></div><div class="note">假设另有 20 份材料已存入保险箱。拖动滑块，比较三种结局。真人战斗中死亡，普通背包全部掉落，只有没被拿走的物品能找回。</div></div></div>
+<div class="return"><div><h3>上次倒在 67%，这次有了新目标。</h3><p>下一局选相同模式和难度，进度追到上次倒下的位置，就能在附近找到遗失包。地图可以变，进度才是线索。只有这一次机会，找回后再丢的物品也不能反复领取。</p></div>
+<svg viewBox="0 0 560 170" role="img" aria-label="两局路线不同，但都在百分之六十七进度相遇"><g fill="none" stroke-width="6" stroke-linecap="round"><path stroke="#c7d6c7" d="M95 56H536M95 129H536"/><path stroke="#a4553c" d="M95 56H390"/><path stroke="#2b7460" d="M95 129H390"/><path stroke-width="2" stroke="#b48b48" stroke-dasharray="4 5" d="M390 60V120"/></g><g font-size="19" fill="#264b42"><text x="14" y="63">上一局</text><text x="14" y="136">下一局</text><text x="390" y="23" text-anchor="middle">67% · 遗失</text><text x="390" y="167" text-anchor="middle">拾取包裹</text></g><circle cx="390" cy="56" r="13" fill="#a4553c"/><path d="M385 51l10 10m0-10-10 10" stroke="white" stroke-width="2"/><rect x="375" y="115" width="30" height="26" rx="5" fill="#e5b659" stroke="#855d30" stroke-width="2"/><path stroke="#855d30" d="M375 125h30m-15-10v26" stroke-width="3"/></svg></div></div>
+</section>
+<section class="section wrap build" id="loadout"><div><div class="kicker">养成与重玩</div><h2>同一背包，两种打法。</h2><p>本来想打近战，却接连捡到了攻速和暴击装备。你可以脱战后原地停留 3 秒换成射手，保留装备、强化和生命比例。换人有 30 秒冷却，不能靠切换把血回满。</p><p>十名英雄各有一套技能。开局就能用全套技能，战斗中无需等升级。试试把六个装备槽里的同一套装备交给两位英雄，比较他们的打法。</p></div><div class="gear" id="gear"></div></section>
+</main>
+<footer class="end" id="play"><div class="wrap">
+<div><div class="kicker">准备出发</div><h3>下一趟，自己走还是约上朋友？</h3>
+<p><b>自己玩</b>　选「本地探险」。离开前点「保存返回大厅」，回到原浏览器就能继续。</p>
+<p><b>和朋友玩</b>　房主在 Windows 电脑上开服。朋友连接同一局域网，在「加入好友营地」粘贴邀请。两人都进入联机探险，各自探索，保护期后才有机会随机交汇。</p>
+<p>这份图鉴可直接阅读。试玩另需加载约 49 MB，建议使用电脑或手机系统浏览器。手机请横屏。</p></div>
+<div class="finalActions"><a class="cta" id="gameLink" href="https://vipshao-arch.github.io/mistpine-expedition/">打开游戏</a><a href="#start">回到林口 ↑</a></div></div></footer>
+</div>
+<script>
+// Small seeded vector landscapes, drawn locally. No external assets.
+const art=(()=>{
+let seed=739;function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const r=(a=1)=>Math.round(rnd()*a), pt=(x,y)=>Math.round(x)+','+Math.round(y)
+function path(d,fill,extra=''){return '<path d="'+d+'" fill="'+fill+'" '+extra+'/>'}
+function line(d,stroke,w=1,extra=''){return path(d,'none','stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" '+extra)}
+function circle(x,y,rad,c,op=1){return '<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+c+'" opacity="'+op+'"/>'}
+function polygon(pts,c,ext=''){return path('M'+pts.map(t=>pt(...t)).join('L')+'Z',c,ext)}
+function tree(x,y,h,col,side=null){
+ let w=.195*h, d='',a=rnd()*.035;
+ for(let k=0;k<2;k++){
+ let arr=[[x,y-h]];
+ for(let i=1;i<=9;i++){
+ let z=i/10,dx=(k?1:-1)*w*z*(.8+rnd()*.55),b=y-h+h*z*.96;
+ arr.push([x+dx*.44,b-h*.055],[x+dx,b],[x+dx*.70,b-h*.005],[x+dx*.98,b+.023*h],[x+dx*.35,b+.007*h]);}
+ arr.push([x,y-h*.11]);d+=polygon(arr,k&&side?side:col);
+ }
+ return polygon([[x-w*.067,y],[x,y-h],[x+w*.067,y]],col)+d
+}
+function range(pts,col,shade,snow){
+ let a=[],d='';
+ for(let i=0;i<pts.length-1;i++){
+ let [x,y]=pts[i],[u,v]=pts[i+1];
+ let n=Math.max(3,Math.round((u-x)/6));
+ for(let j=0;j<n;j++)a.push([x+(u-x)*j/n,y+(v-y)*j/n+r(9)-4]);
+ if(i>0&&v>y&&pts[i-1][1]>y){
+ let diff=Math.min(v-y,pts[i-1][1]-y),ww=(u-x)*.6;
+ d+=polygon([[x,y],[u,v],[u+ww*.4,v+diff*.45],[x+ww*.52,y+diff*.5],[x+ww*.54,y+diff*.78],[x+ww*.18,y+diff*.4],[x-ww*.12,y+diff*.49]],shade);
+ if(snow&&diff>50)d+=polygon([[x,y],[x+ww*.54,y+diff*.33],[x+ww*.26,y+diff*.22],[x+ww*.21,y+diff*.33],[x+ww*.03,y+diff*.17],[x-ww*.47,y+diff*.4]],snow);
+ }}
+ return polygon([...a,pts[pts.length-1],[1600,820],[0,820]],col)+d;
+}
+function gradient(id,colors,vert=true){return '<linearGradient id="'+id+'" x2="'+(vert?0:1)+'" y2="'+(vert?1:0)+'">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'}
+function hill(pts,c,maxH,n,base=810){
+ let arr=[],d='';
+ for(let i=0;i<n;i++){
+ let x=i*1600/n,z=0;while(pts[z+1][0]<x)z++;
+ let [p,q]=pts[z],[u,v]=pts[z+1];let y=q+(x-p)*(v-q)/(u-p)+r(maxH*.15);
+ arr.push([x,y]);d+=tree(x,y+3,maxH*(.13+rnd()*.87),c);
+ }return polygon([...arr,pts[pts.length-1],[1600,base],[0,base]],c)+d;
+}
+function hero(){
+ let s='<defs>'+gradient('sky',['#467d85','#a2b9a0','#f7d48a','#ffdda0','#f3c78a'])+gradient('water',['#ffeaab','#a2c8af','#498d85','#16585a'])+'<radialGradient id="halo"><stop stop-color="#ffe496"/><stop offset="1" stop-color="#ffdd91" stop-opacity="0"/></radialGradient></defs>';
+ s+=path('M0 0H1600V800H0Z','url(#sky)')+circle(1089,252,360,'url(#halo)')+circle(1089,252,77,'#fff2bc');
+ for(let i=0;i<39;i++){
+ let x=r(1680),y=110+r(228),w=28+r(220);
+ s+=polygon([[x-w,y],[x-w*.21,y-5],[x,y-r(13)],[x+w*.2,y-2],[x+w,y+2]],'#fff0bb','opacity=".21"')
+ }
+ s+=range([[0,330],[380,60],[610,231],[740,155],[815,249],[924,192],[1098,332],[1190,257],[1236,276],[1370,144],[1600,310]],'#c6b989','#debe84','#ffe7ad');
+ s+=range([[0,390],[391,180],[516,268],[683,118],[733,203],[766,175],[862,280],[910,257],[1082,385],[1175,337],[1210,361],[1307,246],[1355,273],[1512,129],[1600,194]],'#70908a','#92a68e','#f4d899');
+ s+=range([[0,215],[499,312],[705,245],[857,354],[951,327],[1116,425],[1200,389],[1310,359],[1388,284],[1480,323],[1600,208]],'#527e7b','#70928a');
+ // Ancient gate standing above the valley
+ for(const [x,y,h] of [[1202,382,66],[1240,362,103],[1273,365,79],[1300,370,49]]){
+ let a=y-h;s+=path('M'+x+' '+y+'l6 -'+(h-11)+' 6 -20 7 20 6 '+(h-11)+'Z','#345f5e');
+ s+=polygon([[x+6,a+11],[x+12,a-9],[x+12,y],[x,y]],'#537872');
+ s+=line('M'+(x+10)+' '+(a+21)+'v13','#ffde8f',3);
+ }
+ s+=path('M1176 397L1203 363 1250 340 1315 350 1366 429Z','#386463');
+ s+=hill([[0,290],[544,312],[848,373],[948,388],[1070,439],[1186,383],[1280,348],[1420,341],[1600,230]],'#325f5e',23,190);
+ s+=path('M0 437Q835 447 1118 433 T1600 435V800H0Z','url(#water)');
+ for(let i=0;i<180;i++){let x=690+r(740),y=435+r(222),w=r(70);s+=line('M'+x+' '+y+'h'+w,Math.abs(x-1060)<r(165)?'#fff1ae':'#c7dbbb',r(2)+.6,'opacity=".48"')}
+ s+=hill([[0,277],[520,300],[720,381],[921,431],[1002,461],[1123,531],[1280,438],[1440,311],[1600,299]],'#205053',56,158);
+ s+=path('M826 472Q945 453 1030 476Q1117 488 1212 461L1248 465Q1156 496 1082 508Q995 530 1168 537L1038 580H628Z','url(#water)');
+ s+=hill([[0,200],[435,322],[657,410],[785,502],[871,551],[1090,588],[1305,478],[1600,312]],'#183e41',109,117);
+ s+=hill([[0,306],[462,396],[615,518],[813,587],[940,598],[1082,669],[1195,603],[1280,570],[1520,441],[1600,380]],'#0d2d32',137,91);
+ for(let i=0;i<38;i++){let x=r(640);s+=tree(x,725,170+r(350),'#092429')}
+ for(let i=0;i<14;i++)s+=tree(1340+r(295),788,280+r(390),'#0c2b2e','#113638');
+ s+=path('M0 620L511 621 644 641 865 586 981 561 1077 545 1172 561 1205 590 1140 609 1102 688 1541 634 1600 615V810H0Z','#0a2227');
+ s+=path('M687 661L894 578 1060 542 1167 555 1205 585 1096 578 983 593 900 619Z','#33504a');
+ s+=path('M936 581L1060 542 1167 555 1205 585 1153 561 1080 562 1095 553Z','#ba9c64');
+ s+=path('M1152 596L1205 585 1140 609 1102 688 1111 626 1085 610Z','#203d39');
+ // Cloaked traveller, walking staff and cloth
+ s+=path('M1068 505l3 60 11 0 8-36 8 34 13 0-9-60Z','#102927');
+ s+=line('M1125 563L1116 443','#2e3630',4)+path('M1116 429l7 13-7 9-6-11Z','#ffe395');
+ s+=path('M1078 472Q1058 489 1045 534L1099 543 1111 524 1104 477 1090 466Z','#152e30');
+ s+=path('M1070 475Q1047 493 1037 510Q1019 533 972 527L1009 544 1035 538 1024 549Q1062 554 1081 534L1099 544 1097 478Z','#b34d24');
+ s+=path('M1077 475Q1062 490 1041 516L1000 532Q1047 531 1077 503L1053 541 1086 520 1097 480Z','#e58834');
+ s+=path('M1070 473Q1065 449 1085 441Q1103 444 1101 469L1096 480Z','#2c3f36');
+ s+=path('M1064 476L1073 465 1100 469 1105 479 1076 487 1055 494Z','#ffbd52');
+ s+=line('M1100 480l13 16 7-6','#222f28',8)+line('M1098 452l3 16-15 5','#f6ce76',2);
+ for(let i=0;i<52;i++){let x=r(1550);if(x>930&&x<1170)continue;s+=tree(x,810,60+r(148),'#081f23')}
+ for(let i=0;i<9;i++){let x=830+r(150),y=164+r(98);s+=line('M'+x+' '+y+'q6 -1 11 5q4 -8 12 -9','#345451',1.8)}
+ return s;
+}
+function map(){
+ let d='<defs>'+gradient('moss',['#1b4640','#123c36','#0c2c2a'])+'</defs>'+path('M0 0H870V540H0Z','url(#moss)');
+ for(let i=0;i<68;i++){
+ let x=r(865),y=r(540);
+ d+=circle(x,y,28+r(72),'#7aaa76',.042);
+ }
+ for(let i=0;i<12;i++){
+ let k=7*i;
+ d+=line('M'+(13+k)+' 530Q'+(164+k)+' 420 136 '+(310-k)+'T'+(350+k)+' 177T'+(646+k)+' 72T845 '+(41+k),'#a2c99b',1,'opacity=".12"');
+ }
+ const river='M500 -20C420 62 547 133 473 196S272 212 315 326S490 386 473 567';
+ d+=line(river,'#1c5451',58)+line(river,'#357375',40)+line(river,'#70b2a7',2);
+ for(let i=0;i<400;i++){
+ let x=r(875),y=r(550);
+ if(Math.abs(x-(y<180?490:y<380?327:450))<50)continue;
+ d+=tree(x,y,14+r(43),'#0c342f',i%2?'#346449':'#265642');
+ }
+ d+=path('M641 172L695 87 725 119 759 47 833 172Z','#577266')+path('M741 87L759 47 787 100 758 79Z','#ddcf99');
+ d+=path('M733 143V90H746V72H760V90H778V64H794V143Z','#1e403e');
+ let segments=['M113 397 Q204 414 259 298','M259 298 Q277 202 407 150','M407 150 C458 220 421 336 570 359','M570 359 Q691 333 731 157'];
+ segments.forEach((a,i)=>{d+=line(a,'#102b29',9)+line(a,'#c4af72',3,'class="seg s'+i+'" stroke-dasharray="5 7"')});
+ d+=line('M259 298Q218 188 115 147','#8fceac',3,'stroke-dasharray="5 8"');
+ d+=' <a href="#profit" aria-label="查看提前撤离得失">';d+=circle(115,147,24,'#14332f')+circle(115,147,16,'none')+line('M115 137v20m-10-10h20','#a6efb6',4);
+ d+='<text x="115" y="114" text-anchor="middle" fill="#c0e4bc" font-size="19">提前撤离</text></a>';
+ return d;
+}
+return {hero,map,tree,line,path,circle};
+})();
+
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const icons={
+ camp:'M2 20h20M3 19 14 3M21 19 10 3M9 19l3-5 3 5',
+ chest:'M3 9q0-5 5-5h8q5 0 5 5v10H3ZM3 10h18M10 9h4v4h-4ZM7 4v6m10-6v6',
+ swords:'M3 3l4 1 12 13-2 2L4 7ZM14 20l6-6M17 17l5 5M5 17l-3 5M4 14l6 6M8 14l-3 3M14 8l4-4 3-1-1 4-4 4',
+ keep:'M3 20V4h3v3h3V4h2v5h2V4h2v3h3V4h3v16H3ZM10 20v-5a2 2 0 0 1 4 0v5',
+ gate:'M3 21V10a9 9 0 0 1 18 0v11m-14 0V10a5 5 0 0 1 10 0v11M2 21h20',
+ bolt:'M14 2 4 14h7l-2 8 11-13h-8Z',heart:'M12 21 4 13C-4 3 8 0 12 7 16 0 28 3 20 13Z',
+ gem:'M3 8l4-5h10l4 5-9 13ZM3 8h18M8 8l4 13 4-13-4-5Z',
+ aim:'M12 2v5m0 10v5M2 12h5m10 0h5M4 12a8 8 0 1 1 16 0 8 8 0 1 1-16 0Z',
+ bow:'M5 3q14 1 16 16L5 3ZM2 22 18 6m-4 0h4v4M4 4Q4 20 20 20'
+};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="'+icons[k]+'"/></svg>'}
+$('heroArt').innerHTML=art.hero();
+function frame(){document.querySelector('.panorama').setAttribute('viewBox',innerWidth<681?'790 0 640 800':'0 0 1600 800')}
+frame();addEventListener('resize',frame);
+$('woods').innerHTML=art.map();
+const steps=[
+ [113,397,'camp','林口','选好英雄，技能全开','从十名英雄中选一位，开局就能用全套技能。选「本地探险」可以独自熟悉地图。想和朋友交汇，就加入同一营地，进入联机探险。'],
+ [259,298,'chest','营地','捡战利品，决定去留','点宝箱，拾取附近的掉落。平时可一次收齐，满包时会先合并能叠放的物品，再让你挑选。清完营地后，看看附近有没有绿色撤离圈。'],
+ [407,150,'bolt','祭坛','用强化改变打法','走近祭坛，选择适合当前装备的强化。遇到三选一时，先留意四周的敌人。准备近身作战，还是改用远程技能？'],
+ [570,359,'swords','遗迹','遇见另一位探险者','同一局最多交汇 3 次，每次只遇到 1 人，且不会重复相遇。开局有 3 分钟保护，每次分开后还有 5 分钟保护。'],
+ [731,157,'keep','终点','击败守卫，带着胜利离开','积分达到 100% 后，终点守卫才会出现。打不过可以先离开补给。点小地图上的金冠，就能找回终点。击败守卫后记得撤离。']
+];
+steps.forEach(([x,y,id,short,title,desc],i)=>{
+ let spot=document.createElement('button');spot.type='button';spot.className='spot';spot.style.left=x/8.7+'%';spot.style.top=y/5.4+'%';spot.innerHTML=icon(id)+'<span>'+short+'</span>';spot.onclick=()=>choose(i);$('woods').parentElement.append(spot);
+ let row=document.createElement('div');row.className='item';row.innerHTML='<button class="step" aria-controls="desc'+i+'">'+icon(id)+title+'</button><p id="desc'+i+'">'+desc+'</p>';row.firstElementChild.onclick=()=>choose(i);$('steps').append(row)
+});
+function choose(step){
+ document.querySelectorAll('.spot').forEach((s,i)=>{s.classList.toggle('active',step===i);s.setAttribute('aria-pressed',step===i)});
+ document.querySelectorAll('.step').forEach((s,i)=>{s.classList.toggle('active',step===i);s.setAttribute('aria-expanded',step===i);s.nextElementSibling.hidden=i!==step});
+ document.querySelectorAll('.seg').forEach((s,i)=>s.setAttribute('stroke',i<step?'#ffdd84':'#94a887'));
+}
+choose(0);
+function player(id,color,name,x,y){
+ return '<g class="agent" id="'+id+'" transform="translate('+x+' '+y+')"><ellipse cy="4" rx="23" ry="10" fill="#082c27"/><path d="M-15 0l5-37 15-4 13 39-21 6Z" fill="'+color+'"/><path d="M-10-36Q0-65 11-36L1-30Z" fill="'+color+'" stroke="#efe2b6" stroke-width="1.6"/><path d="M-4-39l7 2-3 4Z" fill="#112f2c"/><path stroke="#e4dbb2" d="M15 0l3-45" stroke-width="3"/><text y="29" fill="'+color+'" font-size="18" text-anchor="middle">'+name+'</text></g>';
+}
+let duo=art.circle(285,219,101,'#527459',.24);
+for(let i=0;i<45;i++){let x=i*53%578,y=i%3?121+i*37%212:315+i%31;if(x>110&&x<465&&y<308)continue;duo+=art.tree(x,y,35+i*13%73,'#12372f','#295b45')}
+duo+='<g fill="#a9d1b9" font-size="18" text-anchor="middle"><text y="38" x="285" id="countLabel">恢复敌对倒计时</text><text y="100" x="285" class="counter" id="count">5</text></g><ellipse cx="435" cy="276" rx="56" ry="22" fill="none" stroke="#8ee2ae" stroke-width="3"/><text x="431" y="323" fill="#9dddba" font-size="17" text-anchor="middle">撤离圈</text>';
+duo+='<g id="prize"><circle cx="283" cy="191" r="34" fill="#ecc360" opacity=".14"/><path d="M282 225 260 190 270 168H296L307 190Z" fill="#eda73a"/><path d="M282 225 277 190H307ZM260 190 270 168H282L277 190Z" fill="#ffdc7f"/><path d="M282 168 295 190H277Z" fill="#fff5c7"/></g>';
+$('duo').innerHTML=duo+player('me','#ffd080','你',163,205)+player('other','#9ad8f3','对方',404,180);
+let timer;
+function pick(i){
+ clearInterval(timer);document.querySelectorAll('.choice').forEach((el,n)=>{el.classList.toggle('on',i===n);el.setAttribute('aria-pressed',i===n)});
+ $('prize').classList.remove('hidden');if(innerWidth<=680){$('decisions').scrollIntoView({block:'start'})}$('countLabel').textContent='恢复敌对倒计时';
+ $('me').setAttribute('transform','translate(163 205)');$('other').setAttribute('transform','translate(404 180)');
+ let t=5;$('count').textContent=t;
+ $('decision').textContent=['你奔向战利品，暂时放弃了出口旁的位置。','你退向树林，给自己留下脱战的空间。','你走向绿环，进圈后才开始计算撤离时间。'][i];
+ timer=setInterval(()=>{
+  t--;$('count').textContent=t;
+  if(document.hidden){t++;$('count').textContent=t;return}
+  if(t===4){$('me').setAttribute('transform','translate('+['282 210','75 246','436 273'][i]+')');$('other').setAttribute('transform',i===0?'translate(425 260)':'translate(282 215)')}
+  if(t===3)$('prize').classList.add('hidden');
+  if(!t){
+   clearInterval(timer);$('countLabel').textContent='合作保护结束';$('count').textContent='0';
+   $('decision').textContent=['你拿到了装备，对方抢先靠近出口。能把它带回去才算赚到。','对方拿走了装备。你获得了距离，还得保住自己原有的物资。','你先占住了出口，对方拿到了装备。撑到撤离完成才能离开。'][i]
+  }
+ },1000)
+}
+document.querySelectorAll('.choice').forEach((el,i)=>el.onclick=()=>pick(i));
+function weigh(){
+ let n=+$('qty').value,p=+$('rate').value,kept=Math.floor(n*p/100),sum=n+20;
+ $('amount').textContent=n+' 份';$('percent').textContent=p+'%';
+ $('bars').innerHTML=[['成功撤离',sum,0,0],['被怪物击败',kept+20,n-kept,0],['真人战斗中死亡',20,0,n]].map(([title,k,y,red])=>'<div class="label"><span>'+title+'</span><b>带回 '+k+' 份</b></div><div class="bar" aria-hidden="true">'+[k,y,red].map(v=>'<i style="width:'+100*v/sum+'%"></i>').join('')+'</div>').join('')
+}
+$('qty').oninput=$('rate').oninput=weigh;weigh();
+let archer=false;
+$('gear').innerHTML='<div class="row"><strong id="role"></strong><span class="stat">生命 62%</span></div><div class="rack" aria-label="六个装备槽示意">'+['swords','bolt','gem','aim','heart','bow'].map(k=>'<div class="socket">'+icon(k)+'</div>').join('')+'</div><span class="stat">六件装备随英雄切换</span><p id="battle"></p><button class="choice" id="switch"></button>';
+function role(){
+ $('role').textContent=archer?'换成射手':'近战战士';
+ $('battle').textContent=archer?'保持距离，用攻速装连续射击。原来的装备、强化和生命比例都保留下来。':'贴近敌群，用近战技能打出范围伤害。刚捡到的攻速装让你想试试另一种打法。';
+ $('switch').textContent=archer?'对比战士打法':'对比射手打法';
+}
+$('switch').onclick=()=>{archer=!archer;role()};role();
+
+
+</script>
+<script>
+// A seekable illustration. A seeded run is simulated at 10 Hz, then rendered at display speed.
+(() => {
+'use strict';
+const id=k=>document.getElementById(k), canvas=id('glade'), panel=canvas.parentElement;
+const ctx=canvas.getContext('2d'), seek=id('seekWorld'), play=id('playWorld');
+const gold='#ffce73', blue='#92d8ff', mint='#8cffe2', cream='#fff6d5';
+const chapters=[
+ [0,3.7,'实时生成','前方的森林，边走边长','你打开林口的宝箱，向前走去。走到离新地块约 30 米时，树林、池塘和营地会随机出现。点「换一片森林」，再走一次看看。'],
+ [6,9.4,'销毁实体','走远后，地块从画面消失','离林口超过 45 米，林口的树木和宝箱就从场景中消失了。注意那格带时钟的虚线框，森林还记得这里有什么，也记得你开过箱。'],
+ [11,15.6,'地块记忆','短途折返，宝箱还是空的','你在 68 米处掉头。靠近林口时，地块按记忆恢复，树还长在原处。想靠反复进出刷宝物？开过的箱子依然空空如也。'],
+ [17,24.8,'彻底遗忘','走得够远，旧路才会消失','这次你走出了 100 米的记忆范围。林口的普通地块连同开箱记录一起被遗忘，时钟也随之消失。终点是例外，生成后会一直保留到本局结束。'],
+ [25,30.8,'重新生成','同一地点，另一场遭遇','再到原来的位置，这里已经重新随机生成。记得那只空箱吗？这一趟原址出现了新的探索目标，周围的地形也变了。'],
+ [32,38.9,'世界交汇','两条路，通向同一片遗迹','风险探险中，你和另一位玩家从各自的森林靠近。前方尚未生成的区域接成共享地块。你们可以临时联手，也能争夺同一份宝藏。']
+];
+let seed=73803, cache=new Map(), frames=[], T=0, current=-1, dual=false;
+const limit=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
+const ramp=(t,a,b)=>{let f=limit((t-a)/(b-a));return f*f*(3-2*f)};
+const position=t=>t<6?42*ramp(t,1.5,6):t<11?42+26*ramp(t,6,9.7):t<17?68*(1-ramp(t,11,15.5)):t<25?130*ramp(t,17,24):130*(1-ramp(t,25,30.5));
+const journey=t=>70*ramp(t,33,41);
+function rand(x,z,n=0){
+ let v=(seed ^ Math.imul(x+1709,1597334677) ^ Math.imul(z+871,3812015801) ^ Math.imul(n+11,7919))>>>0;
+ return ()=>{v=Math.imul(1664525,v)+1013904223>>>0;return v/4294967296}
+}
+const newPOI=()=>['石门遗迹','古老祭坛','林间水潭'][seed%3];
+function simulate(){
+ frames=[];cache.clear();
+ let area=new Map(),rev=new Map(),vanished=[];
+ for(let i=0;i<=440;i++){
+  if(i===320){area=new Map();rev=new Map();vanished=[]}
+  const t=i/10,paired=t>=32;
+  let p=paired?journey(t):position(t),q=160-p;
+  const shared=paired&&p>=50;
+  // The crossing is illustrated on another unexplored branch. The central strip is created once.
+  for(let x=-2;x<=10;x++)for(let z=-2;z<=2;z++){
+   const k=x+','+z, side=paired?(x===4?'shared':x<4?'a':'b'):'solo';
+   let dist=Math.hypot(x*20-(side==='b'?q:p),z*20);
+   if(side==='shared'&&!shared)continue;
+   let cell=area.get(k);
+   if(!cell&&dist<=30){
+    const generation=rev.get(k)||0;
+    cell={x,z,side,generation,born:i,live:true,opened:false,changed:i,restored:false};
+    area.set(k,cell);
+   }
+   if(!cell)continue;
+   if(!paired&&x===0&&z===0&&i>=13&&!cell.generation&&!cell.opened)
+      area.set(k,cell={...cell,opened:true});
+   if(dist>100){
+    vanished.push({...cell,removed:i});area.delete(k);rev.set(k,cell.generation+1);
+   }else if(cell.live&&dist>45)area.set(k,{...cell,live:false,changed:i});
+   else if(!cell.live&&dist<=30)area.set(k,{...cell,live:true,changed:i,restored:true});
+  }
+  vanished=vanished.filter(cell=>i-cell.removed<9);
+  frames.push({tiles:[...area.values()],lost:[...vanished],origin:area.get('0,0'),shared});
+ }
+}
+function oval(c,x,y,rx,ry,color){
+ c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();
+}
+function box(c,x,y,w,h,color,r=0){
+ c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fillStyle=color;c.fill();
+}
+function poly(c,col,...p){
+ c.fillStyle=col;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()
+}
+function stroke(c,col,w,...p){
+ c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();
+ for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()
+}
+function pine(c,x,y,h,tone){
+ c.save();c.translate(x,y);c.scale(h/36,h/36);
+ oval(c,2,0,10,3,'#112f2e66');box(c,-1.6,-11,3,11,'#644329');
+ for(let j=0;j<3;j++){
+  let w=11-j*2,y=-4-j*8;
+  poly(c,tone[j],-w,y,0,y-18,w,y,0,y+2);
+  poly(c,'#082e3655',0,y-18,w,y,0,y+2);
+  poly(c,'#ffffff20',0,y-18,-w,y,-w*.55,y-2);
+ }c.restore()
+}
+function chest(c,x,y,open){
+ c.save();c.translate(x,y);
+ oval(c,2,9,22,6,'#08232975');
+ box(c,-16,open?-22:-13,32,open?19:13,'#573922',3);
+ box(c,-14,open?-20:-11,28,open?15:10,open?'#2c2722':'#d48735',2);
+ box(c,-16,-4,32,16,'#382421',1);box(c,-14,-2,28,12,'#a95c28',1);
+ if(open)poly(c,'#221f16',-15,-4,15,-4,12,3,-12,3);
+ for(let u of [-12,9])box(c,u,-3,3,14,'#ffd46a');
+ box(c,-3,0,6,6,'#f4bf4a');stroke(c,'#ffe18d',2,-16,open?2:-3,16,open?2:-3);
+ c.restore()
+}
+function ruin(c,x,y,gem){
+ c.save();c.translate(x,y);
+ oval(c,0,10,26,10,'#142f2e66');oval(c,0,8,24,7,'#93764a');oval(c,0,5,22,6,'#cfb479');
+ for(let j of [-17,10]){
+ box(c,j,-17,8,23,'#51655b');box(c,j,-17,4,23,'#bcc391');
+ box(c,j-2,-18,12,5,'#eedba5');box(c,j-2,2,12,5,'#859473');
+ }
+ box(c,-21,-25,42,8,'#899b73');box(c,-20,-25,40,3,'#e2ce90');
+ poly(c,gem,0,-15,6,-6,0,3,-6,-6);poly(c,'#fff9d4',0,-15,0,-6,-6,-6);
+ c.restore()
+}
+function pond(c,x,y){
+ oval(c,x,y,26,16,'#b0b679');oval(c,x,y-2,25,15,'#4eafa2');oval(c,x+1,y-5,22,11,'#287879');
+ stroke(c,'#9fe1c9',1.5,x-12,y-4,x+1,y-4);stroke(c,'#a2dbb8',1.5,x+2,y+4,x+13,y+4);
+ oval(c,x-9,y+5,4,2,'#b0d669');oval(c,x+9,y-7,5,2.5,'#bfd675')
+}
+function drawTile(cell){
+ const {x,z,side,generation,opened}=cell,key=[x,z,side,generation,opened].join(':');
+ if(cache.has(key))return cache.get(key);
+ const img=document.createElement('canvas');img.width=img.height=240;
+ const c=img.getContext('2d');c.scale(2.4,2.4);
+ const rg=rand(x,z,generation+({a:100,b:200,shared:300,solo:0})[side]),selected=a=>a[Math.floor(rg()*a.length)];
+ const focus=x===0&&z===0&&side==='solo',join=side==='shared',other=side==='b';
+ const ground=selected(join?['#369784','#34917f']:other?['#396980','#487a80','#467784']:['#426c4d','#467954','#507b50','#507654','#407459','#557d56']);
+ c.fillStyle=ground;c.fillRect(0,0,100,100);
+ for(let k=0;k<36;k++)oval(c,rg()*100,rg()*100,4+rg()*25,4+rg()*17,rg()<.5?'#ffff9a0b':'#022d2810');
+ let woods=other?['#153a48','#205765','#6ba39a']:['#103e38','#235c43','#76a456'];
+ if(z===0){
+  for(let j=0;j<2;j++){
+   c.beginPath();c.moveTo(-2,54);c.bezierCurveTo(27,53,44,62,61,55);c.lineTo(102,54);
+   c.lineWidth=j?10:15;c.strokeStyle=j?(other?'#9d9e85':'#c8a460'):'#7c8052';c.stroke()
+  }
+ }
+ const trees=[];
+ for(let j=0;j<15;j++){
+  let u=9+rg()*82,v=20+rg()*77;
+  if((z===0&&(v>41&&v<80))||(Math.abs(u-50)<25&&v>31&&v<85))continue;
+  trees.push([u,v,17+rg()*23])
+ }
+ trees.sort((a,b)=>a[1]-b[1]).forEach(t=>pine(c,...t,woods));
+ for(let i=0;i<22;i++)oval(c,rg()*98,rg()*99,1.1,.8,rg()<.48?'#efdc8977':'#183e306b');
+ const type=focus?(generation?['ruin','altar','pond'][seed%3]:'box'):join&&!z?'shrine':selected(['trees','tent','pond','rock','trees','rock','trees']);
+ if(type==='box')chest(c,50,53,opened);
+ if(type==='pond')pond(c,50,50);
+ if(type==='shrine'||type==='ruin')ruin(c,50,54,join?mint:gold);
+ if(type==='tent'){
+  oval(c,50,65,23,5,'#19392e77');poly(c,'#f9c16d',30,63,45,33,60,34,73,63);poly(c,'#a35e33',45,33,60,34,73,63,59,63);poly(c,'#513c2b',39,63,45,43,53,63)
+ }
+ if(type==='rock')for(let u of [36,56,67]){
+  const h=rg()*13+8;poly(c,'#9baa83',u-12,61,u-5,59-h,u+4,57-h,u+12,63);poly(c,'#566966',u+4,57-h,u+12,63,u-1,62);
+ }
+ if(type==='altar'){
+  oval(c,50,62,22,6,'#2d4944');box(c,34,52,32,10,'#ad9f74');box(c,29,46,42,7,'#ffdf89');poly(c,'#e4b7ff',50,20,59,33,50,47,41,33);poly(c,'#fce8ff',50,20,50,47,41,33)
+ }
+ if(type==='trees'&&z!==0){pine(c,40,65,38,woods);pine(c,61,67,46,woods)}
+ const shadow=c.createLinearGradient(0,0,0,100);shadow.addColorStop(0,'#fff4ad10');shadow.addColorStop(1,'#042a2b18');
+ c.fillStyle=shadow;c.fillRect(0,0,100,100);cache.set(key,img);return img
+}
+function label(x,y,txt,col=cream){
+ ctx.save();const px=canvas.clientWidth<570?12:14;
+ ctx.font='600 '+px+'px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ const w=ctx.measureText(txt).width+18;x=limit(x,w/2+4,canvas.clientWidth-w/2-4);
+ box(ctx,x-w/2,y-12,w,25,'#082525ed',5);ctx.fillStyle=col;ctx.fillText(txt,x,y+.5);
+ ctx.restore()
+}
+function traveler(x,y,other=false,walk=0){
+ let col=other?blue:gold;
+ ctx.save();ctx.translate(x,y);ctx.scale(canvas.clientWidth<550 ? .78 : 1,canvas.clientWidth<550 ? .78 : 1);
+ oval(ctx,0,4,18,7,'#122e29a8');ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.stroke();
+ ctx.translate(0,-Math.abs(walk*2));
+ stroke(ctx,'#172c2b',5,-6,-9,-6,4+walk*3);stroke(ctx,'#172c2b',5,5,-9,5,4-walk*3);
+ poly(ctx,other?'#357aac':'#c0612e',-16,-2,-7,-26,8,-25,15,-2,1,1);
+ poly(ctx,col,-16,-2,-7,-26,6,-24,-1,-7);
+ oval(ctx,0,-27,11,12,col);oval(ctx,1,-26,7,6,'#102f31');
+ oval(ctx,3,-26,1.4,1.4,cream);stroke(ctx,'#362e20',3,15,2,17,-31);oval(ctx,17,-32,3,3,col);
+ ctx.restore()
+}
+function draw(){
+ let w=panel.clientWidth,h=panel.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(!w||!h)return;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const f=frames[Math.floor(T*10)], two=T>=32, compact=w<570;
+ let p=two?journey(T):position(T),q=160-p;
+ let wide=two?1-ramp(T,35,41):ramp(p,36,130);
+ let size=Math.min(w/(compact?5.35+wide*4.35:6.7+wide*3.45),h/4.18);
+ let mid=two?80:p*.55, cy=h*.52;
+ const xAt=x=>w/2+(x-mid)*size/20;
+
+ ctx.fillStyle='#0d2b2c';ctx.fillRect(0,0,w,h);
+ for(let x=-9;x<=16;x++)for(let z=-5;z<=5;z++){
+  let cx=xAt(x*20),y=cy+z*size;
+  ctx.strokeStyle='#c6f7ca10';ctx.lineWidth=1;ctx.strokeRect(cx-size/2+1,y-size/2+1,size-2,size-2);
+  if((x+z)%2===0)oval(ctx,cx,y,1.1,1.1,'#c6f7ca1a');
+ }
+ const trail=two?0:Math.min(T,32);
+ for(const cell of [...f.tiles,...f.lost]){
+  const {x,z,born,live,changed,removed,side}=cell;
+  const cx=xAt(x*20),cyy=cy+z*size, age=T-changed/10;
+  const fade=ramp(age,.02,.64),vanish=removed===undefined?0:ramp(T,removed/10,removed/10+.84);
+  const amount=live?(born===0?1:fade):1-fade;
+  const focus=!two&&x===0&&z===0,common=side==='shared';
+  const accent=common?mint:side==='b'?blue:focus?gold:'#beef99';
+  ctx.save();ctx.translate(cx,cyy);ctx.globalAlpha=1-vanish;
+  const half=size*.493;
+  if(!live||cell.restored){
+   box(ctx,-half+2,-half+2,2*half-4,2*half-4,'#234744',4);
+   ctx.save();ctx.globalAlpha*=.13;ctx.drawImage(drawTile(cell),-half+4,-half+4,2*half-8,2*half-8);ctx.restore();
+   box(ctx,-half+2,-half+2,2*half-4,2*half-4,'#0d303477',4);
+   ctx.strokeStyle=focus?gold:'#7dafa1';ctx.setLineDash([4,4]);ctx.lineWidth=1.35;
+   ctx.strokeRect(-half+3,-half+3,2*half-6,2*half-6);ctx.setLineDash([]);
+   if(focus||size>32){ctx.strokeStyle=focus?gold:'#85ad9e';ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();stroke(ctx,focus?gold:'#85ad9e',1.5,0,-5,0,0,4,2)}
+  }
+  if(amount>.001){
+   ctx.save();ctx.globalAlpha*=amount;
+   const k=.76+.24*amount;ctx.scale(k,k);
+   ctx.drawImage(drawTile(cell),-half,-half,half*2,half*2);
+   ctx.strokeStyle=focus||common?accent:'#c9ecbd36';ctx.lineWidth=focus||common?2.5:1;
+   ctx.strokeRect(-half+1,-half+1,half*2-2,half*2-2);ctx.restore()
+  }
+  if(age>=0&&age<1.3&&changed!==0&&removed===undefined){
+   ctx.save();ctx.globalAlpha*=1-ramp(age,.4,1.3);ctx.strokeStyle=live?accent:'#bde1d6';ctx.lineWidth=2;ctx.strokeRect(-half+1,-half+1,half*2-2,half*2-2);ctx.restore();
+  }
+  if(vanish>0||!live&&fade<1){
+   let u=vanish||fade;
+   for(let k=0;k<14;k++){let a=k*2.4;oval(ctx,Math.cos(a)*u*size*.68,Math.sin(a)*u*size*.61,2*(1-u),2*(1-u),accent)}
+  }
+  ctx.restore();
+ }
+ const vignette=ctx.createLinearGradient(0,0,0,h);
+ vignette.addColorStop(0,'#071f22be');vignette.addColorStop(.25,'#08292700');vignette.addColorStop(.75,'#08292700');vignette.addColorStop(1,'#071f22fa');
+ ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+ function walk(x,other){
+  const prev=two?journey(T-.25):position(T-.25);
+  const moving=Math.abs(p-prev)>.15;
+  const pos=xAt(x);const feet=cy+size*.32+10+(two?0:Math.max(0,(compact?34:42)-size*.12-10)*(1-ramp(p,2,12)));
+  for(let i=10;i>0;i--){
+   const u=two?journey(T-i*.112):position(Math.max(0,trail-i*.112));
+   ctx.globalAlpha=(11-i)*.07;oval(ctx,xAt(other?160-u:u),feet+3+(i%2?2:-2),2.2,2.2,other?blue:gold)
+  }ctx.globalAlpha=1;
+  traveler(pos,feet,other,moving?Math.sin(T*14):0);
+ }
+ walk(p,false);if(two)walk(q,true);
+ const tagY=cy-size*.54-17;
+ if(!two){
+  let text=f.origin?(f.origin.generation?newPOI():!f.origin.live?'仅保留记录':f.origin.opened?'已开的宝箱':'林口宝箱'):'原址已遗忘';
+  if(f.origin&&f.origin.generation&&!f.origin.live)text='仅保留记录';
+  const tagX=xAt(0);
+  stroke(ctx,'#ffe09d',1.5,tagX,tagY+11,tagX,cy-size*.39);
+  label(tagX,tagY,text,gold);
+  if(!f.origin){
+    let gap=size*.36;ctx.strokeStyle='#fed08b77';ctx.lineWidth=1.4;ctx.setLineDash([3,4]);ctx.strokeRect(tagX-gap,cy-gap,gap*2,gap*2);ctx.setLineDash([]);
+  }
+  if(Math.abs(tagX-xAt(p))>(compact?76:100))label(xAt(p),cy+size*.5+32,'你',gold);
+  if(Math.abs(tagX-xAt(p))>(compact?62:92)){
+   let x0=tagX,x1=xAt(p),y=cy+size*.5+14;
+   stroke(ctx,'#ffdc92b0',1.4,x0,y-4,x0,y+4,x0,y,x1,y,x1,y-4,x1,y+4);
+  }
+  if(T>2.8&&T<6.8){
+    const lead=p>=30?60:40;
+    if(p>=lead-30){
+     const loc=xAt(lead);
+     stroke(ctx,'#a6efbd',1.4,loc,tagY+12,loc,cy-size*.4);
+     label(loc,tagY,'新地块',mint);
+    }
+  }
+  id('readout').textContent='距林口 '+Math.round(p)+' m';
+  id('trackinfo').textContent=!f.origin?'记忆已清除':!f.origin.live?'实体销毁 · 记忆保留':f.origin.generation?'重新生成':f.origin.restored?'从记忆恢复':T<1.3?'发现宝箱':'已取走宝物';
+ }else{
+  if(!f.shared) {
+    ctx.strokeStyle='#91d4c880';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(w/2,68);ctx.lineTo(w/2,h-50);ctx.stroke();ctx.setLineDash([]);
+    label(w/2,tagY,'未生成区域',mint)
+  }else label(w/2,tagY,'共享遗迹',mint);
+  label(xAt(p)-(p>64?6:0),cy+size*.52+26,'你',gold);
+  label(xAt(q)+(p>64?9:0),cy+size*.52+26,'对方',blue);
+  id('readout').textContent='风险探险 · 1 对 1';
+  id('trackinfo').textContent=f.shared?'同一片共享地块':'两片独立森林';
+ }
+ if(dual!==two||!id('keyline').dataset.ready){
+   dual=two;const key=id('keyline');key.dataset.ready='1';key.classList.toggle('dual',two);
+   const names=two?['你的世界','共享地块','对方的世界']:['活动地块','保留记忆','尚无记录'];
+   [...key.children].forEach((e,i)=>e.textContent=names[i])
+ }
+ if(running&&Math.abs(32-T)<.5){
+  ctx.fillStyle='rgba(9,39,39,'+(.68-Math.abs(T-32)*1.36)+')';ctx.fillRect(0,0,w,h);
+ }
+ let j=chapters.length-1;while(j>0&&chapters[j][0]>T)j--;
+ if(j!==current){
+  current=j;id('worldHead').textContent=chapters[j][3];
+  id('worldText').textContent=chapters[j][4].replace('新的探索目标','一处'+newPOI());
+  [...id('worldTabs').children].forEach((e,i)=>e.setAttribute('aria-pressed',i===j))
+ }
+ seek.value=Math.round(10*T);seek.setAttribute('aria-valuetext',chapters[j][2]+'，第 '+Math.floor(T)+' 秒');
+ id('worldTime').textContent=String(Math.floor(T)).padStart(2,'0')+' / 44 秒'
+}
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,prevTime=0,request=0;
+function frame(now){
+ request=0;
+ if(!running||!visible||document.hidden)return;
+ if(prevTime)T=Math.min(44,T+Math.min(.125,(now-prevTime)/1000));
+ prevTime=now;draw();
+ if(T<44)request=requestAnimationFrame(frame);
+ else {running=false;sync()}
+}
+function sync(){
+ if(request)cancelAnimationFrame(request);request=0;prevTime=0;
+ const label=running?'暂停动画':T>=44?'重新播放':'播放动画';
+ play.title=label;play.setAttribute('aria-label',label);
+ play.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="'+(running?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 3L21 12 6 21Z')+'"/></svg>';
+ draw();
+ if(running&&visible&&!document.hidden)request=requestAnimationFrame(frame)
+}
+function revealScene(){
+ const bounds=panel.getBoundingClientRect();
+ if(bounds.top<0||bounds.bottom>innerHeight)
+  panel.parentElement.scrollIntoView({block:'start',behavior:'auto'});
+}
+chapters.forEach(([from,t,tag],i)=>{
+ const b=document.createElement('button');b.textContent=tag;b.type='button';
+ b.onclick=()=>{T=t;running=false;sync();revealScene()};id('worldTabs').append(b)
+});
+play.onclick=()=>{if(T>=44)T=0;running=!running;sync();if(running)revealScene()};
+seek.oninput=()=>{T=Number(seek.value)/10;running=false;sync()};
+id('restartWorld').onclick=()=>{T=0;running=true;sync();revealScene()};
+id('newSeed').onclick=()=>{seed=(seed+1+3*Math.floor(Math.random()*100000))%999999;T=0;running=true;current=-1;simulate();sync();revealScene()};
+simulate();sync();
+if(window.IntersectionObserver)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.24;sync()},{threshold:[0,.24]}).observe(panel);
+else {visible=true;sync()}
+if(window.ResizeObserver)new ResizeObserver(draw).observe(panel);else window.addEventListener("resize",draw);
+document.addEventListener('visibilitychange',sync);
+})();
+
+</script>
+<script>
+(function(){
+const toggle=document.getElementById('chapterToggle'),menu=document.getElementById('chaptersMenu');
+function setMenu(open){menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+toggle.addEventListener('click',function(){setMenu(menu.hidden)});
+document.addEventListener('click',function(event){if(!toggle.contains(event.target))setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);toggle.focus()}});
+document.querySelectorAll('.spot,.step').forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+        if(window.innerWidth>950)return;
+        const body=document.getElementById('desc'+(i%5));
+        requestAnimationFrame(function(){
+            if(body.getBoundingClientRect().bottom>innerHeight-18||body.getBoundingClientRect().top<32)
+                body.parentElement.scrollIntoView({block:'nearest'});
+        });
+    });
+});
+window.addEventListener('resize',function(){if(innerWidth>950)setMenu(false)});
+})();
+
+</script><script>
+(function(){
+  const root=document.documentElement,film=document.getElementById('nativeMovie');
+  const liveIds=['#start','#world','#route','#cross','#profit','#loadout','#play','#richBook'];
+  const plain=['#photos','#paperGuide','#movie'];
+  const preferPictures=location.protocol==='file:' && /MicroMessenger/i.test(navigator.userAgent);
+  // No scripts or no 2D canvas means the native album remains the default.
+  if(document.querySelectorAll('#worldTabs button').length!==6||!document.querySelector('#heroArt path')||
+     !document.querySelector('#woods path')||!document.querySelector('#bars .bar')||!document.querySelector('#duo text')||
+     !document.getElementById("glade").getContext("2d"))return;
+  root.classList.add('canExplore');
+  function view(){
+    const hash=location.hash;
+    const rich=liveIds.indexOf(hash)!==-1 || (!preferPictures&&plain.indexOf(hash)===-1);
+    if(rich&&film&&!film.paused)film.pause();
+    root.classList.toggle('viewLive',rich);
+    window.dispatchEvent(new Event('resize'));
+    const id=hash.slice(1);
+    if(id&&(liveIds.indexOf(hash)!==-1||plain.indexOf(hash)!==-1)){
+      const item=document.getElementById(id);
+      if(item)requestAnimationFrame(function(){item.scrollIntoView({block:'start'})});
+    }
+  }
+  addEventListener('hashchange',view);view();
+})();
+
+</script>
+</body></html>
