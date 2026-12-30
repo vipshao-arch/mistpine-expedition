@@ -2,10 +2,10 @@
 <html lang="zh-Hans"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>雾杉林 · 森林探险</title>
+<title>联盟探险日志 · 网页试玩</title>
 <meta name="description" content="踏入不断变化的林地，在遗迹中寻找战利品，挑战终点守卫，或及时撤离。浏览器直接试玩，进度保存在本机。">
 <meta name="theme-color" content="#071823"><meta name="color-scheme" content="dark">
-<meta property="og:title" content="雾杉林 · 森林探险"><meta property="og:type" content="website">
+<meta property="og:title" content="联盟探险日志 · 网页试玩"><meta property="og:type" content="website">
 <meta property="og:description" content="选一位探险者，穿过会变化的森林，把战利品带回营地。点开即玩。">
 <meta property="og:url" content="https://vipshao-arch.github.io/mistpine-expedition/">
 <link rel="icon" href="./pine.svg">
@@ -18,7 +18,7 @@ canvas{display:block;position:fixed;inset:env(safe-area-inset-top) env(safe-area
 .backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 section{position:relative;width:min(86vw,450px);padding:0 5px;isolation:isolate;text-shadow:0 2px 10px #081e24}
 .emblem{width:clamp(44px,10vh,88px);height:auto;display:block;margin:0 auto 1.2vh;filter:drop-shadow(0 4px 17px #f3ab5044)}
-h1{margin:0 0 2vh;font-family:"STKaiti","KaiTi","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.31em;padding-left:.31em;font-size:clamp(36px,9vh,82px);line-height:1.4;color:#fff2cd}
+h1{margin:0 0 2vh;font-family:"STKaiti","KaiTi","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.135em;padding-left:.135em;white-space:nowrap;font-size:min(10.5vw,9.5vh,61px);line-height:1.4;color:#fff2cd}
 .subtitle{color:#bcddd1;letter-spacing:.37em;padding-left:.37em;font-size:clamp(12px,2vh,16px)}
 .line{display:flex;justify-content:space-between;align-items:center;color:#ffe3a5;font-size:14px;margin:clamp(18px,5vh,54px) 0 10px;letter-spacing:.09em}
 #bar{height:5px;position:relative;border:1px solid #83b1a652;background:#061c25}
@@ -29,9 +29,9 @@ footer{position:absolute;bottom:max(11px,env(safe-area-inset-bottom));font-size:
 button{cursor:pointer;background:#f7d69c;color:#172a2c;font-weight:600;border:1px solid #ffebbc;padding:.7em 2.3em;margin-top:16px;border-radius:5px}
 @media(orientation:portrait) and (max-aspect-ratio:9/10){#turn{display:grid;pointer-events:auto;padding:8vw}#turn img{width:74px}}
 @media(max-height:425px){footer{display:none}}
-</style></head>
+</style><meta property="og:image" content="https://vipshao-arch.github.io/mistpine-expedition/camp.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta property="og:image:alt" content="联盟探险日志的林间营地与选定英雄"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
-<canvas id="world" tabindex="0" aria-label="雾杉林 探险游戏"></canvas>
+<canvas id="world" tabindex="0" aria-label="联盟探险日志 探险游戏"></canvas>
 <div id="cover">
 <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMax slice" class="backdrop" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -48,15 +48,15 @@ button{cursor:pointer;background:#f7d69c;color:#172a2c;font-weight:600;border:1p
  <path fill="url(#haze)" d="M0 50h1440v760H0z"/>
  <g fill="#fde097" opacity=".73"><circle cx="440" cy="374" r="2"/><circle cx="344" cy="432" r="2"/><circle cx="376" cy="491" r="1.6"/><circle cx="1053" cy="302" r="1.8"/><circle cx="987" cy="562" r="2"/><circle cx="972" cy="449" r="1.3"/><circle cx="1130" cy="469" r="2.4"/><circle cx="920" cy="212" r="1.7"/></g>
 </svg>
-<section><img src="pine.svg" class="emblem" alt=""><h1>雾杉林</h1><div class="subtitle">林地探索 · 搜集 · 撤离</div>
+<section><img src="pine.svg" class="emblem" alt=""><h1>联盟探险日志</h1><div class="subtitle">雾杉林 · 搜集与撤离</div>
 <div class="line"><span id="status" role="status">正在准备探险</span><span id="percent">0%</span></div>
-<div id="bar"><i></i></div><p id="hint">41.2 MB · 首次加载需要一点时间</p>
+<div id="bar"><i></i></div><p id="hint">48.6 MB · 首次加载需要一点时间</p>
 <button type="button" id="retry" hidden>重新加载</button></section>
 <footer>单人试玩　·　进度保存在当前浏览器</footer></div>
-<div id="turn"><section><img src="pine.svg" alt=""><h1>雾杉林</h1><p>请将设备转至横屏，或将窗口拉宽</p></section></div>
+<div id="turn"><section><img src="pine.svg" alt=""><h1>联盟探险日志</h1><p>请将设备转至横屏，或将窗口拉宽</p></section></div>
 <script>
 "use strict";
-const files={"blocks":[["Build/engine-0-1fbe27143ce6c85f.bin",2097152],["Build/engine-1-b5fc6bc529a62472.bin",1911394],["Build/forest-0-02f93424832eed91.bin",2097152],["Build/forest-1-08f12759c8218adf.bin",2097152],["Build/forest-2-c51c9a101fe2a4d5.bin",2097152],["Build/forest-3-90d52377d3153f07.bin",2097152],["Build/forest-4-a824ab1778228df9.bin",2097152],["Build/forest-5-f1c402029dd75b84.bin",2097152],["Build/forest-6-ee1514c4a2d2695a.bin",2097152],["Build/forest-7-48caad84b637bc78.bin",2097152],["Build/forest-8-37f27760b8fa36f0.bin",2097152],["Build/forest-9-6985f68bb955d7a3.bin",2097152],["Build/forest-10-1d6e6c6baf95d231.bin",2097152],["Build/forest-11-e20735bffad43155.bin",2097152],["Build/forest-12-71f448fcb28fdc4a.bin",2097152],["Build/forest-13-669be8d59abf19c6.bin",2097152],["Build/forest-14-a2a1a532a8d834b8.bin",2097152],["Build/forest-15-a2e92255f116ff88.bin",2097152],["Build/forest-16-d68e7b75f03e13ea.bin",2097152],["Build/forest-17-e5b9b4a7f473618f.bin",1120298]],"loader":"Build/loader-8e5e44b2fb9658e0.js","framework":"Build/framework-9c8197fb7a20588b.js","code":2};
+const files={"blocks":[["Build/engine-0-64052bf03a62cbff.bin",2097152],["Build/engine-1-0433a8c77a63ac57.bin",1923647],["Build/forest-0-45fd04538226fa70.bin",2097152],["Build/forest-1-57942cfebfe4a8e6.bin",2097152],["Build/forest-2-7f4c3ddd42d0eccd.bin",2097152],["Build/forest-3-2d8636f618c7e8d1.bin",2097152],["Build/forest-4-d0cab3c0a01dc365.bin",2097152],["Build/forest-5-e06b38c4bdec93b7.bin",2097152],["Build/forest-6-5d795190c406c01e.bin",2097152],["Build/forest-7-99064ee0d0ee7e9a.bin",2097152],["Build/forest-8-27387c38c140f091.bin",2097152],["Build/forest-9-05a58d26305e2219.bin",2097152],["Build/forest-10-fa9ca050faca542f.bin",2097152],["Build/forest-11-2c7086627fe94282.bin",2097152],["Build/forest-12-b04c146d5c3d9b67.bin",2097152],["Build/forest-13-dbed276ee76b00c8.bin",2097152],["Build/forest-14-843f524598df5368.bin",2097152],["Build/forest-15-ad905ae68b067c6d.bin",2097152],["Build/forest-16-57614caa00be4bfc.bin",2097152],["Build/forest-17-8e462aaa4afb2136.bin",2097152],["Build/forest-18-53835620a72afcb9.bin",2097152],["Build/forest-19-6cc9cb09957151c1.bin",2097152],["Build/forest-20-98c2cd9e62cb4071.bin",2097152],["Build/forest-21-a9463fe09bcc4fd3.bin",180796]],"loader":"Build/loader-8e5e44b2fb9658e0.js","framework":"Build/framework-2913c26a4334d907.js","code":2};
 const elem=id=>document.getElementById(id);
 const cover=elem("cover"), canvas=elem("world"), retry=elem("retry");
 const touch=navigator.maxTouchPoints>0;
@@ -114,7 +114,7 @@ async function boot(){
  report(78,"正在准备探险者");
  elem("hint").textContent=mobile?"靠近宝箱，点开后选择「拾取全部」":"WASD 移动　空格普攻　Shift 拾取全部";
  const game=await createUnityInstance(canvas,{
-  dataUrl,codeUrl,frameworkUrl:files.framework,companyName:"ForestWorkshop",productName:"Mistpine Expedition",productVersion:"0.9.0",
+  dataUrl,codeUrl,frameworkUrl:files.framework,companyName:"ForestWorkshop",productName:"联盟探险日志",productVersion:"0.9.0",
   devicePixelRatio:Math.min(window.devicePixelRatio||1,mobile?1.35:1.5),
   autoSyncPersistentDataPath:true,arguments:touch?["-touch"]:[],
   showBanner:(msg,type)=>{if(type==="error")failed(new Error(msg));else console.warn(msg)}
