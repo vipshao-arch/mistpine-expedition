@@ -1,22 +1,28 @@
 # 联盟探险日志
 
-[打开网页试玩](https://vipshao-arch.github.io/mistpine-expedition/) · [互动玩法图鉴](https://vipshao-arch.github.io/mistpine-expedition/guide/)　·　[下载单文件 HTML](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.3/Alliance-Expedition-Log.html)　·　[房主下载 Windows 开服工具](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.9.3/Alliance-Expedition-Host-win-x64.zip)
+[打开网页试玩](https://vipshao-arch.github.io/mistpine-expedition/) · [互动玩法图鉴](https://vipshao-arch.github.io/mistpine-expedition/guide/)　·　[下载单文件 HTML](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.10.0/Alliance-Expedition-Log.html)　·　[房主下载 Windows 开服工具](https://github.com/vipshao-arch/mistpine-expedition/releases/download/web-v0.10.0/Alliance-Expedition-Host-win-x64.zip)
 
 **用微信分享给 iPhone 好友**　发送上方「打开网页试玩」的网址。请对方在 Safari 打开，横屏游玩。微信里的 HTML 附件预览无法保证运行游戏。只看玩法可以直接发[长图](guide/guide.jpg)、[九页图鉴](guide/guide.pdf)或[44 秒演示](guide/forest.mp4)。
 
 从十名英雄中选一位，进入不断变化的雾杉林。探索地标、打开宝箱、收集装备。地块会随着移动加载和卸载。趁附近的地形还在记忆中，可以沿原路折返。离得足够远再回去，可能就会遇见一片新林地。
 
-![联盟探险日志 · 好友联机与本地探险](camp.png)
+![林间营地，选英雄、休整、选择线路与难度](camp.png)
+
+## 在营地准备出发
+
+选好模式后，先在篝火旁选英雄和休整补给，分配属性、装配词条或升级设施。雾杉林径适合初次探索，萤灯水泽有更多宝箱，誓剑遗迹更常遇到精英。点右上角的主线阶位可重访已解锁的关卡。轻松、标准和挑战会改变怪物生命、环境伤害与行动经验。本地新局还可自定义场景数值。
+
+点「出发探险」才会正式开局。续档先显示原局配置和进度，点「继续探险」可回到原地。结算后可回到营地再做准备。
 
 ## 选择入口
 
 **自己玩**　选好英雄后，点「本地探险」。进度由当前浏览器保管。希望离线玩，可以下载单文件 HTML，用桌面版 Chrome 或 Edge 打开。网页和本地文件分别存档，尽量使用原浏览器和原路径继续。
 
-**和好友玩**　需要和房主在同一可信局域网。GitHub 提供游戏页面与文件下载，联机由朋友的电脑主持。暂不提供跨公网匹配。
+**和好友玩**　客户端和开服工具请一并更新至 0.10.0。先保存关服并备份旧档。需要和房主在同一可信局域网。GitHub 提供游戏页面与文件下载，联机由朋友的电脑主持。暂不提供跨公网匹配。
 
 1. 房主下载 Windows 64 位开服工具，完整解压，双击「联盟探险日志-一键开服.exe」。保留黑色窗口。确认网络允许后点「复制邀请」，私下发给朋友。房主自己点「打开游戏」。
 2. 朋友在大厅点「加入好友营地」，粘贴完整邀请。网页会打开房主的局域网页面。单文件版可以直接连接房主。也可以直接打开邀请或扫码，手机请横屏。
-3. 双方选「进入联机探险」。各自的 3 分钟保护结束后，在相同线路和层数脱战，离开庇护所并探索新地块。进度和战力接近才可能随机相遇。在线安全探险与本地探险都不触发交汇。
+3. 双方选「进入联机探险」，在营地选择相同线路、阶位和难度，再点「出发探险」。各自的 3 分钟保护结束后，在同一层脱战，离开庇护所并探索新地块。进度和战力接近才可能随机相遇。在线安全探险与本地探险都不触发交汇。
 4. 交汇时可对战或临时合作。清营后掉落可立即逐件抢拾，5 秒后恢复敌对。同一局不会重复遇到同一人。
 5. 离开前先保存返回大厅。风险模式需要脱战静止 5 秒，交汇时无法封存。最后由房主「保存并关服」。重新开服需要新邀请。
 
